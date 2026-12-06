@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   MessageSquare,
   Users,
@@ -42,6 +42,7 @@ export default function CommunicationDashboard({
   // Conversations state
   const [conversations, setConversations] = useState([])
   const [activeConversation, setActiveConversation] = useState(null)
+  const activeConversationIdRef = useRef(null)
   const [loadingConversations, setLoadingConversations] = useState(true)
   const [whisperLoading, setWhisperLoading] = useState(false)
   const [whisperError, setWhisperError] = useState('')
@@ -77,6 +78,10 @@ export default function CommunicationDashboard({
     }
   }
 
+  useEffect(() => {
+    activeConversationIdRef.current = activeConversation?.id || null
+  }, [activeConversation?.id])
+
   // Socket.IO setup & listeners
   useEffect(() => {
     connectSocket()
@@ -86,7 +91,7 @@ export default function CommunicationDashboard({
       // Dispatch custom DOM event for ChatWindow
       window.dispatchEvent(new CustomEvent('cc_socket_new_message', { detail: msg }))
       // Refresh conversation list to update latest message and unread count
-      fetchConversations(activeConversation?.id)
+      fetchConversations(activeConversationIdRef.current)
     }
 
     const onMessageEdited = (msg) => {
@@ -95,10 +100,14 @@ export default function CommunicationDashboard({
 
     const onMessageDeleted = (data) => {
       window.dispatchEvent(new CustomEvent('cc_socket_message_deleted', { detail: data }))
+      fetchConversations(activeConversationIdRef.current)
     }
 
     const onMessageModerated = (data) => {
       window.dispatchEvent(new CustomEvent('cc_socket_message_moderated', { detail: data }))
+      if (data.action === 'REMOVE') {
+        fetchConversations(activeConversationIdRef.current)
+      }
     }
 
     const onMessagePinned = (data) => {

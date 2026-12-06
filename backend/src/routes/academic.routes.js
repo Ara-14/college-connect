@@ -59,7 +59,9 @@ router.post('/upload', authenticate, (req, res, next) => {
     }
 
     const fileUrl = `/uploads/${req.file.filename}`
-    const fileSize = `${(req.file.size / (1024 * 1024)).toFixed(1)} MB`
+    const fileSize = req.file.size < 1024 * 1024
+      ? `${Math.max(1, Math.round(req.file.size / 1024))} KB`
+      : `${(req.file.size / (1024 * 1024)).toFixed(1)} MB`
     const fileFormat = path.extname(req.file.originalname).slice(1).toUpperCase()
 
     const resource = await prisma.academicResource.create({

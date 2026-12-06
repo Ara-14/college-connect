@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1111 >>
+stream
+BT
+/F1 18 Tf
+72 744 Td
+(College Connect - DSA Module 1 & 2 Notes) Tj
+/F1 14 Tf
+0 -28 Td
+(Stacks, Queues and Linked Lists) Tj
+/F1 11 Tf
+0 -23 Td
+() Tj
+0 -18 Td
+(1. Stack) Tj
+0 -18 Td
+(A stack follows Last In, First Out \(LIFO\). Core operations are push, pop and peek.) Tj
+0 -18 Td
+(Typical applications include function calls, expression parsing and undo operations.) Tj
+0 -23 Td
+() Tj
+0 -18 Td
+(2. Queue) Tj
+0 -18 Td
+(A queue follows First In, First Out \(FIFO\). Core operations are enqueue and dequeue.) Tj
+0 -18 Td
+(Circular queues reuse freed array positions; priority queues remove by priority.) Tj
+0 -23 Td
+() Tj
+0 -18 Td
+(3. Linked Lists) Tj
+0 -18 Td
+(A singly linked list stores a value and a pointer to the next node.) Tj
+0 -18 Td
+(Doubly linked lists also point to the previous node. Insertions do not require shifting.) Tj
+0 -23 Td
+() Tj
+0 -18 Td
+(Complexity reminders) Tj
+0 -18 Td
+(Stack push/pop: O\(1\)    Queue enqueue/dequeue: O\(1\)) Tj
+0 -18 Td
+(Linked-list search: O\(n\)    Insert at a known node: O\(1\)) Tj
+0 -23 Td
+() Tj
+0 -18 Td
+(Sample study handout for demonstration purposes.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1473
+%%EOF

@@ -1,11 +1,14 @@
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
+import { upsertDemoAcademicContent } from './demoAcademicData.js'
+import { upsertDemoNotifications } from './demoNotificationData.js'
 
 const prisma = new PrismaClient()
 
 async function main() {
   console.log('🌱 Starting database seed...')
 
+  // This demo seed clears users and related records before recreating its sample data.
   // Clear existing communication data to allow fresh seed
   await prisma.messageAttachment.deleteMany()
   await prisma.messageReadReceipt.deleteMany()
@@ -171,28 +174,13 @@ async function main() {
     },
   })
 
-  // 4. Create Subjects & Academic Resources (preserving study materials)
-  const dsaSubject = await prisma.subject.create({
-    data: {
-      code: '21CS32',
-      name: 'Data Structures & Algorithms',
-      department: 'Computer Science & Engineering',
-      semester: '3rd Sem',
-    },
-  })
-
-  await prisma.academicResource.create({
-    data: {
-      title: 'Module 1 & 2: Stacks, Queues & Linked Lists Hand-Written Notes',
-      description: 'Comprehensive notes covering stack operations, queue variants and circular lists with diagrams.',
-      category: 'NOTES',
-      fileUrl: '/uploads/DSA_Module_1_2_Notes.pdf',
-      fileFormat: 'PDF',
-      fileSize: '3.4 MB',
-      subjectId: dsaSubject.id,
-      uploaderId: profRamesh.id,
-    },
-  })
+  // 4. Create Subjects, Academic Resources (real PDFs) & Weekly Timetable
+  const facultyByEmail = new Map([
+    ['ramesh@vtu.edu', profRamesh],
+    ['ananya@vtu.edu', drAnanya],
+    ['sunitha@vtu.edu', profSunitha],
+  ])
+  await upsertDemoAcademicContent(prisma, facultyByEmail, profRamesh.id)
 
   // 5. Create Initial Communication Scenarios
 
@@ -223,7 +211,7 @@ async function main() {
     },
   })
 
-  const fMsg2 = await prisma.message.create({
+  await prisma.message.create({
     data: {
       conversationId: facultyGroup.id,
       senderId: drAnanya.id,
@@ -420,6 +408,8 @@ async function main() {
       entityId: facultyStudentDM.id,
     },
   })
+
+  await upsertDemoNotifications(prisma)
 
   console.log('✅ Database seeded successfully!')
   console.log('Users created:')

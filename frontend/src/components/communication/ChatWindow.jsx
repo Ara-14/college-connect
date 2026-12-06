@@ -149,7 +149,7 @@ export default function ChatWindow({
         ...(search && { search }),
       })
       if (requestId !== fetchRequestRef.current) return
-      setMessages(data.messages || [])
+      setMessages((data.messages || []).filter((message) => !message.isDeleted))
       try {
         await api.markConversationRead(conversation.id)
       } catch (err) {
@@ -283,24 +283,29 @@ export default function ChatWindow({
 
     const handleMessageDeleted = ({ messageId, conversationId }) => {
       if (conversationId === conversation.id) {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === messageId
-              ? { ...m, isDeleted: true, content: 'This message was deleted.' }
-              : m
-          )
-        )
+        setMessages((prev) => prev
+          .filter((message) => message.id !== messageId)
+          .map((message) => message.replyTo?.id === messageId
+            ? { ...message, replyTo: null }
+            : message))
         fetchTagCountsRef.current?.()
       }
     }
 
     const handleMessageModerated = ({ messageId, conversationId, action }) => {
       if (conversationId !== conversation.id) return
-      setMessages((prev) => prev.map((message) => message.id !== messageId
-        ? message
-        : action === 'REMOVE'
-          ? { ...message, isDeleted: true, content: 'This message was removed by moderators.', attachments: [] }
-          : { ...message, isHidden: true, content: 'This message is hidden pending moderation.', attachments: [] }))
+      if (action === 'REMOVE') {
+        setMessages((prev) => prev
+          .filter((message) => message.id !== messageId)
+          .map((message) => message.replyTo?.id === messageId
+            ? { ...message, replyTo: null }
+            : message))
+        fetchTagCountsRef.current?.()
+        return
+      }
+      setMessages((prev) => prev.map((message) => message.id === messageId
+        ? { ...message, isHidden: true, content: 'This message is hidden pending moderation.', attachments: [] }
+        : message))
     }
 
     const handleMessagePinned = ({ messageId, isPinned }) => {
@@ -546,13 +551,12 @@ export default function ChatWindow({
     if (!confirm('Are you sure you want to delete this message?')) return
     try {
       await api.deleteMessage(msgId)
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === msgId
-            ? { ...m, isDeleted: true, content: 'This message was deleted.' }
-            : m
-        )
-      )
+      setMessages((prev) => prev
+        .filter((message) => message.id !== msgId)
+        .map((message) => message.replyTo?.id === msgId
+          ? { ...message, replyTo: null }
+          : message))
+      fetchTagCountsRef.current?.()
     } catch (err) {
       alert(`Failed to delete message: ${err.message}`)
     }
@@ -626,7 +630,7 @@ export default function ChatWindow({
           }))
       : []
   const showSuggestions = Boolean(triggerToken && suggestions.length && !suggestionsDismissed)
-  const displayedMessages = messages
+  const displayedMessages = messages.filter((message) => !message.isDeleted)
 
   const selectSuggestion = (suggestion) => {
     const cursor = cursorPosition
@@ -971,7 +975,7 @@ export default function ChatWindow({
                   )}
 
                   {/* Reply Quote Banner */}
-                  {msg.replyTo && (
+                  {msg.replyTo && !msg.replyTo.isDeleted && (
                     <div className="cc-reply-quote">
                       <CornerDownRight size={13} />
                       <div>

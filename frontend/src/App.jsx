@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import {
   Home,
   Search,
-  Compass,
   MessageCircle,
   Heart,
   PlusSquare,
@@ -13,7 +12,6 @@ import {
   Image as ImageIcon,
   Send,
   Bookmark,
-  MoreHorizontal,
   Hash,
   Users,
   Menu,
@@ -31,17 +29,19 @@ import {
   Sparkles,
   Calendar,
   ChevronRight,
+  ChevronDown,
   Download,
   UploadCloud,
   FileText,
   ArrowRight,
   Lock,
-  Layers,
   Paperclip,
   Award,
   EyeOff,
   RefreshCw,
   ClipboardCheck,
+  Circle,
+  Trash2,
 } from 'lucide-react'
 
 import './App.css'
@@ -51,38 +51,7 @@ import ThemeToggle from './components/ThemeToggle'
 import AcademicHub from './components/AcademicHub'
 import './components/communication/communication.css'
 import { api, getDefaultAvatar, getFullMediaUrl } from './services/api'
-import { connectSocket, disconnectSocket, getSocket } from './services/socket'
-
-const students = [
-  {
-    id: 1,
-    name: 'Aarav Sharma',
-    username: 'aarav_sharma',
-    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150',
-    online: true,
-  },
-  {
-    id: 2,
-    name: 'Priya Reddy',
-    username: 'priya_reddy',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
-    online: true,
-  },
-  {
-    id: 3,
-    name: 'Rahul Kumar',
-    username: 'rahul_codes',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
-    online: false,
-  },
-  {
-    id: 4,
-    name: 'Sneha Patel',
-    username: 'sneha_art',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
-    online: true,
-  },
-]
+import { connectSocket, disconnectSocket } from './services/socket'
 
 const communities = [
   { id: 1, name: 'general', icon: Hash },
@@ -153,9 +122,22 @@ function App() {
 
   // Socket & Notification Sync
   useEffect(() => {
-    if (isLoggedIn && authUser) {
-      connectSocket()
-      fetchNotifs()
+    if (!isLoggedIn || !authUser?.id) return undefined
+
+    let active = true
+    connectSocket()
+    api.getNotifications()
+      .then((data) => {
+        if (!active) return
+        setRealNotifications(data.notifications || [])
+        setUnreadNotifCount(data.unreadCount || 0)
+      })
+      .catch((error) => {
+        if (active) console.error('Could not load notifications:', error)
+      })
+
+    return () => {
+      active = false
     }
   }, [isLoggedIn, authUser?.id])
 
@@ -194,25 +176,20 @@ function App() {
     }
   }, [isLoggedIn])
 
-  const fetchNotifs = async () => {
-    try {
-      const data = await api.getNotifications()
-      setRealNotifications(data.notifications || [])
-      setUnreadNotifCount(data.unreadCount || 0)
-    } catch (e) {
-      // ignore
-    }
-  }
-
   // Navigation & Feed state
   const [activePage, setActivePage] = useState('messages')
   const [personalAIRequest, setPersonalAIRequest] = useState(null)
   const [feedMode, setFeedMode] = useState('learning')
-  const [activeFilter, setActiveFilter] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
+  const [vaultSearch, setVaultSearch] = useState('')
+  const [vaultCategory, setVaultCategory] = useState('ALL')
+  const [scheduleSemester, setScheduleSemester] = useState('')
+  const [scheduleSearch, setScheduleSearch] = useState('')
+  const [scheduleData, setScheduleData] = useState({ semester: null, timetable: [], error: '' })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [posts, setPosts] = useState([])
   const [postsLoading, setPostsLoading] = useState(false)
+  const [deletingPostIds, setDeletingPostIds] = useState(() => new Set())
   const [postError, setPostError] = useState('')
   const [postActionError, setPostActionError] = useState('')
   const [createPostError, setCreatePostError] = useState('')
@@ -236,6 +213,9 @@ function App() {
   // Academic Courses & Resources
   const [courses, setCourses] = useState([])
   const [coursesLoadError, setCoursesLoadError] = useState('')
+  const [coursesLoadedUserId, setCoursesLoadedUserId] = useState(null)
+  const [learningData, setLearningData] = useState({ userId: null, dashboard: null, quizzes: [], error: '' })
+  const [studentDirectoryData, setStudentDirectoryData] = useState({ userId: null, students: [], error: '' })
   const [resourceUploading, setResourceUploading] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState(null)
   const [showCourseDrawer, setShowCourseDrawer] = useState(false)
@@ -244,22 +224,26 @@ function App() {
   // Teacher Upload Resource Form
   const [newResourceTitle, setNewResourceTitle] = useState('')
   const [newResourceSubject, setNewResourceSubject] = useState('')
-  const [newResourceType, setNewResourceType] = useState('Notes')
+  const [newResourceType, setNewResourceType] = useState('NOTES')
   const [newResourceFile, setNewResourceFile] = useState(null)
 
   // Social & Posts state
   const [showCreatePost, setShowCreatePost] = useState(false)
   const [newCaption, setNewCaption] = useState('')
   const [commentInputs, setCommentInputs] = useState({})
-  const [following, setFollowing] = useState([])
-  const [activeChat, setActiveChat] = useState(students[0])
-  const [messageInput, setMessageInput] = useState('')
-  const [messages, setMessages] = useState({})
   const [activeChannel, setActiveChannel] = useState('general')
 
   const displayName = authUser?.fullName || fullName.trim() || (userRole === 'FACULTY' ? 'Prof. Ramesh' : 'Aarav Sharma')
 
   const myAvatar = getFullMediaUrl(authUser?.avatarUrl) || getDefaultAvatar(displayName, userRole)
+  const coursesLoading = Boolean(isLoggedIn && authUser?.id && coursesLoadedUserId !== authUser.id)
+  const currentLearningData = learningData.userId === authUser?.id ? learningData : null
+  const learningDashboard = currentLearningData?.dashboard || null
+  const learningDashboardError = currentLearningData?.error || ''
+  const unixQuizzes = currentLearningData?.quizzes || []
+  const currentStudentDirectory = studentDirectoryData.userId === authUser?.id ? studentDirectoryData : null
+  const students = currentStudentDirectory?.students || []
+  const studentsLoadError = currentStudentDirectory?.error || ''
 
   const bioDraft = bioDraftState.userId === authUser?.id
     ? bioDraftState.value
@@ -334,49 +318,151 @@ function App() {
   }, [isLoggedIn, authUser?.id, feedReloadKey])
 
   useEffect(() => {
-    if (!isLoggedIn) {
-      return undefined
-    }
+    if (!isLoggedIn || !authUser?.id) return undefined
     let active = true
     api.getCourses()
       .then(({ courses: records }) => {
         if (!active) return
-        const mappedCourses = (records || []).map((course, index) => ({
-          id: course.id,
-          title: course.name,
-          code: course.code,
-          department: course.department,
-          semester: course.semester,
-          description: '',
-          icon: 'code',
-          status: course.resources?.length ? 'Updated' : 'New',
-          colorScheme: index % 2 ? 'mint' : 'sage',
-          progress: 0,
-          doodle: '',
-          resources: (course.resources || []).map((resource) => ({
-            id: resource.id,
-            title: resource.title,
-            type: resource.category,
-            format: resource.fileFormat,
-            size: resource.fileSize || '',
-            uploadedBy: resource.uploader?.fullName || 'Faculty',
-            date: new Date(resource.createdAt).toLocaleDateString(),
-            fileUrl: resource.fileUrl,
-          })),
-        }))
+        const mappedCourses = (records || []).map((course, index) => {
+          const lowerName = (course.name || '').toLowerCase()
+          const courseIcon = /cloud|aws/.test(lowerName)
+            ? 'cloud'
+            : /database|dbms/.test(lowerName)
+              ? 'database'
+              : 'code'
+          return {
+            id: course.id,
+            title: course.name,
+            code: course.code,
+            department: course.department,
+            semester: course.semester,
+            description: `${course.department} · ${course.semester}`,
+            icon: courseIcon,
+            status: course.resources?.length ? `${course.resources.length} Notes` : 'New',
+            colorScheme: index % 2 ? 'mint' : 'sage',
+            progress: course.resources?.length ? Math.min(100, course.resources.length * 35) : 0,
+            doodle: '',
+            resources: (course.resources || []).map((resource) => ({
+              id: resource.id,
+              title: resource.title,
+              description: resource.description || '',
+              type: resource.category,
+              format: resource.fileFormat,
+              size: resource.fileSize || '',
+              downloads: resource.downloads || 0,
+              uploadedBy: resource.uploader?.fullName || 'Faculty',
+              date: new Date(resource.createdAt).toLocaleDateString(),
+              fileUrl: resource.fileUrl,
+            })),
+          }
+        })
         setCourses(mappedCourses)
         setNewResourceSubject((current) =>
           mappedCourses.some((course) => course.id === current) ? current : mappedCourses[0]?.id || ''
         )
         setCoursesLoadError('')
+        setCoursesLoadedUserId(authUser.id)
       })
       .catch((error) => {
         if (active) {
           console.error('Failed to load academic courses:', error)
           setCourses([])
           setCoursesLoadError(error.message || 'Academic resources could not be loaded.')
+          setCoursesLoadedUserId(authUser.id)
         }
       })
+    return () => {
+      active = false
+    }
+  }, [isLoggedIn, authUser?.id])
+
+  useEffect(() => {
+    if (!isLoggedIn || !authUser?.id) return undefined
+
+    let active = true
+    Promise.allSettled([
+      api.getLearningDashboard(authUser.semester || '5th Sem'),
+      api.getUnixQuizzes(),
+    ])
+      .then(([dashboardResult, quizzesResult]) => {
+        if (!active) return
+        let dashboard = null
+        let quizzes = []
+        const errors = []
+        if (dashboardResult.status === 'fulfilled') {
+          dashboard = dashboardResult.value
+        } else {
+          console.error('Could not load learning dashboard:', dashboardResult.reason)
+          errors.push(dashboardResult.reason?.message || 'Learning progress could not be loaded.')
+        }
+        if (quizzesResult.status === 'fulfilled') {
+          const quizList = quizzesResult.value.quizzes
+          quizzes = Array.isArray(quizList) ? quizList : []
+        } else {
+          console.error('Could not load quiz modules:', quizzesResult.reason)
+          errors.push(quizzesResult.reason?.message || 'Quiz modules could not be loaded.')
+        }
+        setLearningData({ userId: authUser.id, dashboard, quizzes, error: errors.join(' ') })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isLoggedIn, authUser?.id, authUser?.semester])
+
+  const activeScheduleSemester = scheduleSemester || authUser?.semester || '5th Sem'
+
+  useEffect(() => {
+    if (!isLoggedIn || !authUser?.id) return undefined
+    if (activePage !== 'schedule' && activePage !== 'home') return undefined
+
+    let active = true
+    api.getLearningDashboard(activeScheduleSemester)
+      .then((data) => {
+        if (!active) return
+        setScheduleData({
+          semester: activeScheduleSemester,
+          timetable: Array.isArray(data?.timetable) ? data.timetable : [],
+          error: '',
+        })
+      })
+      .catch((error) => {
+        if (!active) return
+        setScheduleData({
+          semester: activeScheduleSemester,
+          timetable: [],
+          error: error.message || 'Could not load class timetable.',
+        })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [isLoggedIn, authUser?.id, activePage, activeScheduleSemester])
+
+  useEffect(() => {
+    if (!isLoggedIn || !authUser?.id) return undefined
+
+    let active = true
+    api.getUsers({ role: 'STUDENT' })
+      .then(({ users: studentRecords }) => {
+        if (!active) return
+        setStudentDirectoryData({
+          userId: authUser.id,
+          students: Array.isArray(studentRecords) ? studentRecords : [],
+          error: '',
+        })
+      })
+      .catch((error) => {
+        if (!active) return
+        console.error('Could not load students:', error)
+        setStudentDirectoryData({
+          userId: authUser.id,
+          students: [],
+          error: error.message || 'Student list could not be loaded.',
+        })
+      })
+
     return () => {
       active = false
     }
@@ -554,18 +640,25 @@ function App() {
       const savedResource = {
         id: resource.id,
         title: resource.title,
+        description: resource.description || '',
         type: resource.category,
         format: resource.fileFormat,
         size: resource.fileSize || '',
+        downloads: resource.downloads || 0,
         uploadedBy: resource.uploader?.fullName || displayName,
         date: new Date(resource.createdAt).toLocaleDateString(),
         fileUrl: resource.fileUrl,
       }
-      setCourses((prevCourses) => prevCourses.map((course) =>
-        course.id === newResourceSubject
-          ? { ...course, resources: [savedResource, ...course.resources] }
-          : course
-      ))
+      setCourses((prevCourses) => prevCourses.map((course) => {
+        if (course.id !== newResourceSubject) return course
+        const updatedResources = [savedResource, ...course.resources]
+        return {
+          ...course,
+          status: `${updatedResources.length} Notes`,
+          progress: Math.min(100, updatedResources.length * 35),
+          resources: updatedResources,
+        }
+      }))
       setNewResourceTitle('')
       setNewResourceFile(null)
       setShowUploadModal(false)
@@ -600,6 +693,29 @@ function App() {
       )))
     } catch (error) {
       setPostActionError(error.message || 'Could not save the post. Please try again.')
+    }
+  }
+
+  const handleDeletePost = async (id) => {
+    if (deletingPostIds.has(id) || !window.confirm('Delete this post? This cannot be undone.')) return
+
+    setPostActionError('')
+    setDeletingPostIds((current) => new Set(current).add(id))
+    try {
+      const result = await api.deletePost(id)
+      if (result.success !== true) throw new Error('The server did not confirm that the post was deleted.')
+
+      postsRequestRef.current += 1
+      setPostsLoading(false)
+      setPosts((current) => current.filter((post) => post.id !== id))
+    } catch (error) {
+      setPostActionError(error.message || 'Could not delete the post. Please try again.')
+    } finally {
+      setDeletingPostIds((current) => {
+        const next = new Set(current)
+        next.delete(id)
+        return next
+      })
     }
   }
 
@@ -756,30 +872,119 @@ function App() {
     }
   }
 
-  const sendMessage = (e) => {
-    e.preventDefault()
-    const text = messageInput.trim()
-    if (!text) return
+  // Filter courses, notes & timetable based on search
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase()
+  const filteredCourses = courses.flatMap((course) => {
+    if (!normalizedSearchQuery) return [course]
 
-    setMessages((current) => ({
-      ...current,
-      [activeChat.id]: [
-        ...(current[activeChat.id] || []),
-        { id: Date.now(), text, fromMe: true },
-      ],
-    }))
+    const matchesCourse = [course.title, course.code, course.description, course.department, course.semester]
+      .some((value) => String(value || '').toLowerCase().includes(normalizedSearchQuery))
+    const matchingResources = course.resources.filter((resource) =>
+      `${resource.title} ${resource.description || ''} ${resource.type} ${resource.format} ${resource.uploadedBy}`
+        .toLowerCase()
+        .includes(normalizedSearchQuery)
+    )
 
-    setMessageInput('')
-  }
-
-  // Filter courses based on search
-  const filteredCourses = courses.filter((c) =>
-    searchQuery
-      ? c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        c.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        c.description.toLowerCase().includes(searchQuery.toLowerCase())
-      : true
-  )
+    return matchesCourse
+      ? [course]
+      : matchingResources.length
+        ? [{ ...course, resources: matchingResources }]
+        : []
+  })
+  const matchingResources = normalizedSearchQuery
+    ? courses.flatMap((course) =>
+        course.resources
+          .filter((resource) =>
+            `${resource.title} ${resource.description || ''} ${resource.type} ${resource.format} ${resource.uploadedBy} ${course.title} ${course.code}`
+              .toLowerCase()
+              .includes(normalizedSearchQuery)
+          )
+          .map((resource) => ({
+            ...resource,
+            courseId: course.id,
+            courseTitle: course.title,
+            courseCode: course.code,
+            courseObject: course,
+          }))
+      )
+    : []
+  const userPosts = posts.filter((post) => post.userId === authUser?.id)
+  const userPostLikes = userPosts.reduce((total, post) => total + Number(post.likes || 0), 0)
+  const userPostComments = userPosts.reduce((total, post) => total + (post.comments?.length || 0), 0)
+  const completedQuizModules = new Set(
+    (learningDashboard?.quizAttempts || []).map((attempt) => attempt.quizId)
+  ).size
+  const quizModuleCount = unixQuizzes.length
+  const progressPercent = quizModuleCount
+    ? Math.min(100, Math.round((completedQuizModules / quizModuleCount) * 100))
+    : 0
+  const studentsToShow = students
+    .filter((student) => student.id !== authUser?.id)
+    .sort((first, second) => {
+      const statusOrder = { ONLINE: 0, AWAY: 1, OFFLINE: 2 }
+      return (statusOrder[first.status] ?? 3) - (statusOrder[second.status] ?? 3)
+        || first.fullName.localeCompare(second.fullName)
+    })
+    .slice(0, 5)
+  const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  const semesterOptions = ['1st Sem', '2nd Sem', '3rd Sem', '4th Sem', '5th Sem', '6th Sem', '7th Sem', '8th Sem']
+  const activeTimetable = scheduleData.semester === activeScheduleSemester
+    ? scheduleData.timetable
+    : (learningDashboard?.timetable || [])
+  const matchingSchedule = normalizedSearchQuery
+    ? activeTimetable.filter((entry) => {
+        const dayName = weekdays[entry.dayOfWeek - 1] || ''
+        return `${entry.subject} ${entry.room} ${dayName} ${entry.startTime}`
+          .toLowerCase()
+          .includes(normalizedSearchQuery)
+      })
+    : []
+  const normalizedScheduleSearch = scheduleSearch.trim().toLowerCase()
+  const filteredTimetable = normalizedScheduleSearch
+    ? activeTimetable.filter((entry) => {
+        const dayName = weekdays[entry.dayOfWeek - 1] || ''
+        return `${entry.subject} ${entry.room} ${dayName} ${entry.startTime}`
+          .toLowerCase()
+          .includes(normalizedScheduleSearch)
+      })
+    : activeTimetable
+  const timetableByDay = filteredTimetable.reduce((groups, entry) => {
+    const day = weekdays[entry.dayOfWeek - 1] || 'Other'
+    groups[day] = [...(groups[day] || []), entry]
+    return groups
+  }, {})
+  const [todayJsDay] = useState(() => new Date().getDay())
+  const todayWeekdayName = todayJsDay >= 1 && todayJsDay <= 6 ? weekdays[todayJsDay - 1] : null
+  const todaysClasses = todayJsDay >= 1 && todayJsDay <= 6
+    ? activeTimetable.filter((entry) => entry.dayOfWeek === todayJsDay)
+    : []
+  const vaultCategories = [
+    { id: 'ALL', label: 'All' },
+    { id: 'NOTES', label: 'Notes' },
+    { id: 'QUESTION_PAPER', label: 'Question Papers' },
+    { id: 'LAB_MANUAL', label: 'Lab Manuals' },
+    { id: 'SYLLABUS', label: 'Syllabus' },
+  ]
+  const normalizedVaultSearch = vaultSearch.trim().toLowerCase()
+  const filteredVaultCourses = courses
+    .map((course) => {
+      const courseMatches = !normalizedVaultSearch || [course.title, course.code, course.department, course.semester]
+        .some((value) => String(value || '').toLowerCase().includes(normalizedVaultSearch))
+      const resources = course.resources.filter((resource) => {
+        const categoryMatches = vaultCategory === 'ALL'
+          || String(resource.type || '').toUpperCase() === vaultCategory
+        const queryMatches = courseMatches || `${resource.title} ${resource.description || ''} ${resource.type} ${resource.uploadedBy}`
+          .toLowerCase()
+          .includes(normalizedVaultSearch)
+        return categoryMatches && queryMatches
+      })
+      return { ...course, resources }
+    })
+    .filter((course) =>
+      vaultCategory === 'ALL' && !normalizedVaultSearch
+        ? true
+        : course.resources.length > 0
+    )
 
   // ==========================================
   // LOGIN AND REGISTRATION SCREEN
@@ -809,7 +1014,6 @@ function App() {
             <span className="kitty-nose">ᴥ</span>
             <span className="kitty-tail" />
           </div>
-
           <div className="cute-owl" title="Study Buddy">
             <span className="owl-ears" />
             <span className="owl-eyes">
@@ -838,14 +1042,16 @@ function App() {
               className={`role-tab ${userRole === 'STUDENT' ? 'active' : ''}`}
               onClick={() => setUserRole('STUDENT')}
             >
-              🎒 Student Portal
+              <BookOpen size={16} aria-hidden="true" />
+              <span>Student Portal</span>
             </button>
             <button
               type="button"
               className={`role-tab ${userRole === 'FACULTY' ? 'active' : ''}`}
               onClick={() => setUserRole('FACULTY')}
             >
-              👨‍🏫 Faculty / Teacher
+              <GraduationCap size={16} aria-hidden="true" />
+              <span>Faculty / Teacher</span>
             </button>
           </div>
 
@@ -854,25 +1060,6 @@ function App() {
               ? `Create ${userRole === 'FACULTY' ? 'Faculty' : 'Student'} Account`
               : `Welcome Back, ${userRole === 'FACULTY' ? 'Professor!' : 'Pal!'}`}
           </h2>
-
-          {/* DEMO QUICK LOGIN SWITCHER */}
-          <div className="demo-accounts-box">
-            <span className="demo-accounts-title">⚡ Instant Demo Login (Click to Test):</span>
-            <div className="demo-accounts-grid">
-              {demoAccounts.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  className="demo-account-chip"
-                  onClick={() => quickLoginAs(acc.email)}
-                  disabled={authLoading}
-                >
-                  <strong>{acc.name}</strong>
-                  <small>{acc.tag}</small>
-                </button>
-              ))}
-            </div>
-          </div>
 
           {authError && <div className="cc-error-box cc-mb-2">{authError}</div>}
 
@@ -978,6 +1165,28 @@ function App() {
             </button>
           </form>
 
+          <details className="demo-accounts-box">
+            <summary className="demo-accounts-summary">
+              <Sparkles size={15} aria-hidden="true" />
+              <span>Quick demo access</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <div className="demo-accounts-grid">
+              {demoAccounts.map((acc) => (
+                <button
+                  key={acc.email}
+                  type="button"
+                  className="demo-account-chip"
+                  onClick={() => quickLoginAs(acc.email)}
+                  disabled={authLoading}
+                >
+                  <strong>{acc.name}</strong>
+                  <small>{acc.tag}</small>
+                </button>
+              ))}
+            </div>
+          </details>
+
           <p className="signup-text">
             {isRegistering
               ? 'Already have an account? '
@@ -1009,9 +1218,9 @@ function App() {
             <svg className="tide-water" viewBox="0 0 1440 900" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="tide-water-gradient" x1="0" y1="0" x2="0.6" y2="1">
-                  <stop offset="0%" stopColor="#55cf7d" />
-                  <stop offset="55%" stopColor="#18a45b" />
-                  <stop offset="100%" stopColor="#107744" />
+                  <stop offset="0%" stopColor="#4F46E5" />
+                  <stop offset="55%" stopColor="#7C3AED" />
+                  <stop offset="100%" stopColor="#312E81" />
                 </linearGradient>
               </defs>
               <path
@@ -1168,7 +1377,13 @@ function App() {
           <img src={myAvatar} alt="" className="avatar" />
           <div className="sidebar-user-info">
             <strong>{displayName}</strong>
-            <small>{userRole === 'FACULTY' ? 'Professor · Online 🟢' : 'Student · Online 🟢'}</small>
+            <small className="sidebar-user-status">
+              {userRole === 'FACULTY' ? 'Professor' : 'Student'} ·
+              <span className={`account-status account-status-${(authUser?.status || 'OFFLINE').toLowerCase()}`}>
+                <span className="account-status-dot" aria-hidden="true" />
+                {(authUser?.status || 'Offline').toLowerCase()}
+              </span>
+            </small>
           </div>
           <button
             className="icon-button"
@@ -1310,16 +1525,112 @@ function App() {
                     placeholder="Search subjects, notes, or ask AI..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !coursesLoading && normalizedSearchQuery && filteredCourses.length === 0) {
+                        event.preventDefault()
+                        handleAskPersonalAI(searchQuery.trim())
+                      }
+                    }}
                   />
                   {searchQuery && (
                     <button
                       className="search-clear-btn"
+                      aria-label="Clear search"
                       onClick={() => setSearchQuery('')}
                     >
                       <X size={16} />
                     </button>
                   )}
                 </div>
+
+                {normalizedSearchQuery && (
+                  <section className="home-search-results" aria-label="Search results">
+                    <div className="home-search-results-header">
+                      <div>
+                        <strong>Search results for &ldquo;{searchQuery.trim()}&rdquo;</strong>
+                        <small>
+                          {matchingResources.length} notes · {matchingSchedule.length} classes · {filteredCourses.length} subjects
+                        </small>
+                      </div>
+                      <button
+                        type="button"
+                        className="ask-ai-inline-btn"
+                        onClick={() => handleAskPersonalAI(searchQuery.trim())}
+                      >
+                        <Sparkles size={14} />
+                        <span>Ask Personal AI</span>
+                      </button>
+                    </div>
+
+                    {matchingResources.length > 0 && (
+                      <div className="search-result-group">
+                        <h4>Notes &amp; Study Materials</h4>
+                        <div className="search-result-list">
+                          {matchingResources.map((res) => (
+                            <div className="search-result-item" key={res.id}>
+                              <div className="search-result-icon">
+                                <FileText size={18} />
+                              </div>
+                              <div className="search-result-copy">
+                                <strong>{res.title}</strong>
+                                <span>
+                                  {res.courseCode} · {res.courseTitle} · {res.type} · {res.size || res.format} · {res.uploadedBy}
+                                </span>
+                              </div>
+                              <div className="search-result-actions">
+                                <a
+                                  className="download-pill-btn"
+                                  href={getFullMediaUrl(res.fileUrl)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => api.recordResourceDownload(res.id).catch(() => {})}
+                                >
+                                  <Download size={14} />
+                                  <span>Open PDF</span>
+                                </a>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {matchingSchedule.length > 0 && (
+                      <div className="search-result-group">
+                        <h4>Matching Timetable Classes</h4>
+                        <div className="search-result-list">
+                          {matchingSchedule.map((entry) => (
+                            <div className="search-result-item" key={entry.id}>
+                              <div className="search-result-icon">
+                                <Calendar size={18} />
+                              </div>
+                              <div className="search-result-copy">
+                                <strong>{entry.subject}</strong>
+                                <span>
+                                  {weekdays[entry.dayOfWeek - 1] || 'Class'} · {entry.startTime}–{entry.endTime} · {entry.room}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                className="open-vault-btn"
+                                onClick={() => navigate('schedule')}
+                              >
+                                <span>Timetable</span>
+                                <ChevronRight size={14} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {matchingResources.length === 0 && matchingSchedule.length === 0 && filteredCourses.length === 0 && (
+                      <p className="search-no-match">
+                        No matching notes, subjects, or timetable classes found. Click <strong>Ask Personal AI</strong> above to search study help!
+                      </p>
+                    )}
+                  </section>
+                )}
 
                 {/* MODE TOGGLER TABS (Academics & Notes vs Campus Social) */}
                 <div className="feed-mode-tabs">
@@ -1370,13 +1681,10 @@ function App() {
                         </button>
                       </div>
 
-                      {/* 3D Infinity Ring Graphic with Twinkling Sparkles */}
-                      <div className="hero-visual-col">
-                        <div className="abstract-torus-wrap">
-                          <div className="torus-ring" />
-                          <div className="sparkle-star s1">✦</div>
-                          <div className="sparkle-star s2">★</div>
-                          <div className="sparkle-star s3">✦</div>
+                      {/* Subtle academic accent */}
+                      <div className="hero-visual-col" aria-hidden="true">
+                        <div className="hero-campus-mark">
+                          <GraduationCap size={52} strokeWidth={1.5} />
                         </div>
                       </div>
 
@@ -1385,20 +1693,26 @@ function App() {
                         <div className="hero-progress-track">
                           <div
                             className="hero-progress-bar"
-                            style={{ width: '50%' }}
+                            style={{ width: `${progressPercent}%` }}
                           />
                         </div>
-                        <span className="hero-progress-label">3 / 6 modules</span>
+                        <span className="hero-progress-label">
+                          {learningDashboardError
+                            ? 'Progress unavailable'
+                            : !learningDashboard
+                              ? 'Loading progress...'
+                              : quizModuleCount
+                                ? `${completedQuizModules} / ${quizModuleCount} modules`
+                                : `${completedQuizModules} completed modules`}
+                        </span>
                       </div>
                     </div>
 
                     {/* QUICK FILTER CHIPS (Learn, Visual, Focus) */}
                     <div className="quick-chips-row">
                       <button
-                        className={`chip-button ${activeFilter === 'learn' ? 'active' : ''}`}
-                        onClick={() =>
-                          setActiveFilter(activeFilter === 'learn' ? 'all' : 'learn')
-                        }
+                        className="chip-button"
+                        onClick={() => navigate('vault')}
                       >
                         <div className="chip-icon-box blue-chip">
                           <BookOpen size={16} />
@@ -1408,10 +1722,8 @@ function App() {
                       </button>
 
                       <button
-                        className={`chip-button ${activeFilter === 'visual' ? 'active' : ''}`}
-                        onClick={() =>
-                          setActiveFilter(activeFilter === 'visual' ? 'all' : 'visual')
-                        }
+                        className="chip-button"
+                        onClick={() => setFeedMode('social')}
                       >
                         <div className="chip-icon-box green-chip">
                           <Eye size={16} />
@@ -1421,10 +1733,8 @@ function App() {
                       </button>
 
                       <button
-                        className={`chip-button ${activeFilter === 'focus' ? 'active' : ''}`}
-                        onClick={() =>
-                          setActiveFilter(activeFilter === 'focus' ? 'all' : 'focus')
-                        }
+                        className="chip-button"
+                        onClick={() => navigate('academic')}
                       >
                         <div className="chip-icon-box mint-chip">
                           <Target size={16} />
@@ -1449,8 +1759,22 @@ function App() {
                     {/* COURSES CARDS (Horizontal Scroll / Grid) */}
                     <div className="courses-grid-container">
                       {coursesLoadError && <p className="academic-load-error" role="alert">{coursesLoadError}</p>}
-                      {!courses.length && !coursesLoadError && (
+                      {coursesLoading && <p className="academic-empty-state" role="status">Loading courses and notes...</p>}
+                      {!coursesLoading && !courses.length && !coursesLoadError && !normalizedSearchQuery && (
                         <p className="academic-empty-state">No courses or uploaded resources are available yet.</p>
+                      )}
+                      {normalizedSearchQuery && !coursesLoading && !filteredCourses.length && !coursesLoadError && (
+                        <div className="academic-empty-state">
+                          <p>No courses or notes match “{searchQuery.trim()}”.</p>
+                          <button
+                            type="button"
+                            className="view-all-link"
+                            onClick={() => handleAskPersonalAI(searchQuery.trim())}
+                          >
+                            <Sparkles size={15} />
+                            <span>Ask Personal AI</span>
+                          </button>
+                        </div>
                       )}
                       {filteredCourses.map((course) => (
                         <div
@@ -1500,29 +1824,18 @@ function App() {
                 {/* 2. CAMPUS SOCIAL MOMENTS (Instagram-style Posts & Stories) */}
                 {feedMode === 'social' && (
                   <div className="social-feed-view">
-                    {/* Stories Tray */}
+                    {/* Quick post action instead of a non-functional stories placeholder. */}
                     <div className="stories">
-                      <div className="story">
+                      <button
+                        type="button"
+                        className="story"
+                        onClick={() => setShowCreatePost(true)}
+                      >
                         <div className="story-ring own-story">
                           <img src={myAvatar} alt="" />
                         </div>
-                        <span>Your story</span>
-                      </div>
-
-                      {students.map((student) => (
-                        <button
-                          key={student.id}
-                          className="story"
-                          onClick={() =>
-                            alert(`Stories for ${student.name} are coming soon!`)
-                          }
-                        >
-                          <div className="story-ring">
-                            <img src={student.avatar} alt="" />
-                          </div>
-                          <span>{student.name.split(' ')[0]}</span>
-                        </button>
-                      ))}
+                        <span>Share a moment</span>
+                      </button>
                     </div>
 
                     <div className="section-heading">
@@ -1575,7 +1888,18 @@ function App() {
                               </span>
                             </div>
 
-                            <MoreHorizontal size={21} aria-hidden="true" />
+                            {(post.userId === authUser?.id || authUser?.role === 'ADMIN') && (
+                              <button
+                                type="button"
+                                className="post-delete-button"
+                                onClick={() => handleDeletePost(post.id)}
+                                disabled={deletingPostIds.has(post.id)}
+                                aria-label="Delete post"
+                                title={deletingPostIds.has(post.id) ? 'Deleting post' : 'Delete post'}
+                              >
+                                <Trash2 size={18} />
+                              </button>
+                            )}
                           </div>
 
                           {post.image && (
@@ -1700,7 +2024,10 @@ function App() {
               <div className="page-panel">
                 <div className="vault-header-row">
                   <div>
-                    <h2>Academic Resource Vault 📚</h2>
+                    <h2 className="page-title">
+                      <BookOpen size={21} aria-hidden="true" />
+                      Academic Resource Vault
+                    </h2>
                     <p>Verified notes, previous VTU question papers & lab manuals.</p>
                   </div>
 
@@ -1719,8 +2046,59 @@ function App() {
                   )}
                 </div>
 
+                <div className="vault-filter-bar">
+                  <div className="vault-search-input-wrap">
+                    <Search size={17} aria-hidden="true" />
+                    <input
+                      type="text"
+                      placeholder="Search notes, question papers, subjects, or faculty..."
+                      value={vaultSearch}
+                      onChange={(e) => setVaultSearch(e.target.value)}
+                    />
+                    {vaultSearch && (
+                      <button
+                        type="button"
+                        className="search-clear-btn"
+                        aria-label="Clear vault search"
+                        onClick={() => setVaultSearch('')}
+                      >
+                        <X size={15} />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="vault-category-pills" role="tablist" aria-label="Filter resource categories">
+                    {vaultCategories.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        className={`vault-cat-pill ${vaultCategory === cat.id ? 'active' : ''}`}
+                        onClick={() => setVaultCategory(cat.id)}
+                      >
+                        {cat.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="vault-categories-grid">
-                  {courses.map((course) => (
+                  {filteredVaultCourses.length === 0 ? (
+                    <div className="academic-empty-state">
+                      <p>No notes or materials match your current search/filter.</p>
+                      {(vaultSearch || vaultCategory !== 'ALL') && (
+                        <button
+                          type="button"
+                          className="secondary-button"
+                          onClick={() => {
+                            setVaultSearch('')
+                            setVaultCategory('ALL')
+                          }}
+                        >
+                          Show all notes
+                        </button>
+                      )}
+                    </div>
+                  ) : filteredVaultCourses.map((course) => (
                     <div key={course.id} className="vault-course-card">
                       <div className="vault-course-header">
                         <div>
@@ -1749,8 +2127,9 @@ function App() {
 
                             <div className="res-details">
                               <strong>{res.title}</strong>
+                              {res.description && <p className="res-desc-line">{res.description}</p>}
                               <span>
-                                {res.type} · {res.size} · Uploaded by {res.uploadedBy}
+                                {res.type} · {res.size || res.format} · {res.downloads || 0} downloads · Uploaded by {res.uploadedBy}
                               </span>
                             </div>
 
@@ -1764,7 +2143,7 @@ function App() {
                               })}
                             >
                               <Download size={14} />
-                              <span>Download</span>
+                              <span>Open PDF</span>
                             </a>
                           </div>
                         ))}
@@ -1778,37 +2157,114 @@ function App() {
             {/* SCHEDULE TAB */}
             {activePage === 'schedule' && (
               <div className="page-panel">
-                <h2>Campus & Exam Schedule 📅</h2>
-                <p>Upcoming lectures, labs, and VTU finals.</p>
-
-                <div className="schedule-card-list">
-                  <div className="schedule-item">
-                    <div className="schedule-time">09:30 AM</div>
-                    <div className="schedule-info">
-                      <strong>Data Structures & Algorithms Lecture</strong>
-                      <span>Room 304 · Prof. Ramesh K.</span>
-                    </div>
-                    <span className="schedule-status live">Today</span>
+                <div className="vault-header-row">
+                  <div>
+                    <h2 className="page-title">
+                      <Calendar size={21} aria-hidden="true" />
+                      Class Schedule
+                    </h2>
+                    <p>
+                      {authUser?.department || 'Computer Science & Engineering'} · {activeScheduleSemester} weekly timetable
+                    </p>
                   </div>
-
-                  <div className="schedule-item">
-                    <div className="schedule-time">01:30 PM</div>
-                    <div className="schedule-info">
-                      <strong>Cloud Computing AWS Lab Session</strong>
-                      <span>Lab 2, 4th Floor · Dr. Ananya Sharma</span>
-                    </div>
-                    <span className="schedule-status">Upcoming</span>
-                  </div>
-
-                  <div className="schedule-item exam-item">
-                    <div className="schedule-time">NOV 15</div>
-                    <div className="schedule-info">
-                      <strong>VTU Theory Examination Begins</strong>
-                      <span>Semester Final Papers</span>
-                    </div>
-                    <span className="schedule-status exam">Finals in 26 Days</span>
+                  <div className="schedule-header-actions">
+                    <select
+                      aria-label="Select semester"
+                      className="schedule-semester-select"
+                      value={activeScheduleSemester}
+                      onChange={(e) => setScheduleSemester(e.target.value)}
+                    >
+                      {semesterOptions.map((sem) => (
+                        <option key={sem} value={sem}>{sem}</option>
+                      ))}
+                    </select>
+                    <button type="button" className="primary-button" onClick={() => navigate('academic')}>
+                      <ClipboardCheck size={17} />
+                      <span>Open Academic Hub</span>
+                    </button>
                   </div>
                 </div>
+
+                <div className="vault-filter-bar">
+                  <div className="vault-search-input-wrap">
+                    <Search size={17} aria-hidden="true" />
+                    <input
+                      type="text"
+                      placeholder="Search classes by subject, room, or day (e.g. Unix, Lab 2, Monday)..."
+                      value={scheduleSearch}
+                      onChange={(e) => setScheduleSearch(e.target.value)}
+                    />
+                    {scheduleSearch && (
+                      <button
+                        type="button"
+                        className="search-clear-btn"
+                        aria-label="Clear schedule search"
+                        onClick={() => setScheduleSearch('')}
+                      >
+                        <X size={15} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {todayWeekdayName && !normalizedScheduleSearch && (
+                  <div className="today-schedule-banner">
+                    <div className="today-schedule-head">
+                      <strong>Today&apos;s Classes ({todayWeekdayName})</strong>
+                      <span className="schedule-status live">{todaysClasses.length} scheduled</span>
+                    </div>
+                    {todaysClasses.length === 0 ? (
+                      <p>No classes scheduled for today in {activeScheduleSemester}.</p>
+                    ) : (
+                      <div className="today-classes-pills">
+                        {todaysClasses.map((entry) => (
+                          <div className="today-class-chip" key={entry.id}>
+                            <span className="today-class-time">{entry.startTime}–{entry.endTime}</span>
+                            <strong>{entry.subject}</strong>
+                            <small>{entry.room}</small>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {scheduleData.error || learningDashboardError ? (
+                  <p className="academic-load-error" role="alert">{scheduleData.error || learningDashboardError}</p>
+                ) : scheduleData.semester !== activeScheduleSemester && !learningDashboard ? (
+                  <p className="academic-empty-state" role="status">Loading your timetable...</p>
+                ) : !activeTimetable.length ? (
+                  <div className="academic-empty-state">
+                    <p>No timetable entries are available for {activeScheduleSemester} yet.</p>
+                    <button type="button" className="secondary-button" onClick={() => navigate('academic')}>
+                      Manage timetable in Academic Hub
+                    </button>
+                  </div>
+                ) : !filteredTimetable.length ? (
+                  <div className="academic-empty-state">
+                    <p>No classes match &ldquo;{scheduleSearch}&rdquo;.</p>
+                  </div>
+                ) : (
+                  <div className="schedule-card-list">
+                    {weekdays.filter((day) => timetableByDay[day]?.length).map((day) => (
+                      <section className={`schedule-day ${day === todayWeekdayName ? 'is-today' : ''}`} key={day}>
+                        <h3>
+                          {day}
+                          {day === todayWeekdayName && <span className="schedule-status live">Today</span>}
+                        </h3>
+                        {timetableByDay[day].map((entry) => (
+                          <div className="schedule-item" key={entry.id}>
+                            <div className="schedule-time">{entry.startTime}–{entry.endTime}</div>
+                            <div className="schedule-info">
+                              <strong>{entry.subject}</strong>
+                              <span>{entry.room} · {entry.section || authUser?.section || 'All sections'}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </section>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1840,8 +2296,11 @@ function App() {
               <div className="page-panel">
                 <div className="vault-header-row">
                   <div>
-                    <h2>Notifications & Bulletins 🔔</h2>
-                    <p>Real-time updates on college messages, announcements, and academic updates.</p>
+                    <h2 className="page-title">
+                      <Bell size={21} aria-hidden="true" />
+                      Notifications &amp; Bulletins
+                    </h2>
+                    <p>Messages, announcements, and academic updates.</p>
                   </div>
                   {unreadNotifCount > 0 && (
                     <button
@@ -1932,17 +2391,21 @@ function App() {
 
                   <div>
                     <h2>{displayName}</h2>
-                    <p>{department} · {college}</p>
+                    <p>{authUser?.department || 'Department not set'} · {authUser?.collegeName || 'College not set'}</p>
                     <span className="profile-role-tag">
-                      {userRole === 'FACULTY' ? '👨‍🏫 Verified Faculty' : '🎒 College Student'}
+                      {userRole === 'FACULTY' ? (
+                        <><GraduationCap size={14} aria-hidden="true" /> Verified Faculty</>
+                      ) : (
+                        <><BookOpen size={14} aria-hidden="true" /> College Student</>
+                      )}
                     </span>
 
                     <div className="profile-stats">
                       <span>
-                        <strong>{posts.filter((p) => p.username === 'you' || p.user === displayName).length}</strong> Posts
+                        <strong>{userPosts.length}</strong> Posts
                       </span>
-                      <span><strong>184</strong> Followers</span>
-                      <span><strong>{following.length + 42}</strong> Following</span>
+                      <span><strong>{userPostLikes}</strong> Likes received</span>
+                      <span><strong>{userPostComments}</strong> Comments received</span>
                     </div>
                   </div>
                 </div>
@@ -1999,23 +2462,99 @@ function App() {
                 )}
 
                 <h3>Your Shared Moments</h3>
-                <div className="empty-state">
-                  <Camera size={40} />
-                  <p>Share your campus moments, study groups, or project updates.</p>
-                  <button
-                    className="primary-button"
-                    onClick={() => setShowCreatePost(true)}
-                  >
-                    Create Post
-                  </button>
-                </div>
+                {postActionError && (
+                  <p className="feed-error" role="alert">{postActionError}</p>
+                )}
+                {postsLoading ? (
+                  <p className="feed-loading" role="status">Loading your posts...</p>
+                ) : postError ? (
+                  <div className="feed-error" role="alert">
+                    <p>{postError}</p>
+                    <button type="button" onClick={() => setFeedReloadKey((key) => key + 1)}>
+                      Try again
+                    </button>
+                  </div>
+                ) : userPosts.length === 0 ? (
+                  <div className="empty-state">
+                    <Camera size={40} />
+                    <p>Share your campus moments, study groups, or project updates.</p>
+                    <button
+                      type="button"
+                      className="primary-button"
+                      onClick={() => setShowCreatePost(true)}
+                    >
+                      Create Post
+                    </button>
+                  </div>
+                ) : (
+                  <div className="profile-posts">
+                    {userPosts.map((post) => (
+                      <article className="post-card" key={post.id}>
+                        <div className="post-header">
+                          <img
+                            src={getFullMediaUrl(post.avatar) || getDefaultAvatar(post.user, post.userRole)}
+                            alt={`${post.user}'s profile`}
+                            className="avatar"
+                          />
+                          <div className="post-author">
+                            <strong>{post.user}</strong>
+                            <small>@{post.username}</small>
+                            <span>
+                              {post.location} ·{' '}
+                              <time dateTime={post.createdAt}>
+                                {post.createdAt ? new Date(post.createdAt).toLocaleString() : post.time}
+                              </time>
+                            </span>
+                          </div>
+                          {(post.userId === authUser?.id || authUser?.role === 'ADMIN') && (
+                            <button
+                              type="button"
+                              className="post-delete-button"
+                              onClick={() => handleDeletePost(post.id)}
+                              disabled={deletingPostIds.has(post.id)}
+                              aria-label="Delete post"
+                              title={deletingPostIds.has(post.id) ? 'Deleting post' : 'Delete post'}
+                            >
+                              <Trash2 size={18} />
+                            </button>
+                          )}
+                        </div>
+                        {post.image && (
+                          <img
+                            src={getFullMediaUrl(post.image)}
+                            alt={`Photo shared by ${post.user}`}
+                            className="post-image"
+                          />
+                        )}
+                        <div className="post-details">
+                          <strong>{Number(post.likes || 0).toLocaleString()} likes</strong>
+                          {post.caption && <p>{post.caption}</p>}
+                          <span className="comment-count">{post.comments?.length || 0} comments</span>
+                          {(post.comments || []).map((comment) => (
+                            <div className="comment-line" key={comment.id}>
+                              <img
+                                src={getFullMediaUrl(comment.avatar) || getDefaultAvatar(comment.user, comment.userRole)}
+                                alt=""
+                                className="comment-avatar"
+                              />
+                              <p><strong>{comment.user}</strong> {comment.text}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
             {/* SETTINGS TAB */}
             {activePage === 'settings' && (
               <div className="page-panel">
-                <h2>Settings ⚙️</h2>
+                <h2 className="page-title">
+                  <Settings size={21} aria-hidden="true" />
+                  Settings
+                </h2>
                 <div className="settings-item theme-setting-item">
                   <div className="theme-setting-copy">
                     <strong>Appearance</strong>
@@ -2036,7 +2575,11 @@ function App() {
                 </div>
                 <div className="settings-item">
                   <strong>College</strong>
-                  <span>{college}</span>
+                  <span>{authUser?.collegeName || college}</span>
+                </div>
+                <div className="settings-item">
+                  <strong>Email</strong>
+                  <span>{authUser?.email}</span>
                 </div>
 
               <button
@@ -2060,8 +2603,12 @@ function App() {
               </div>
               <p>
                 {userRole === 'FACULTY'
-                  ? 'Your uploaded notes help hundreds of students prepare for VTU exams!'
-                  : 'You have completed 3 of 6 modules this semester. Keep going! 🚀'}
+                  ? `Your courses currently have ${courses.reduce((total, course) => total + course.resources.length, 0)} learning resources.`
+                  : learningDashboardError
+                    ? 'Learning progress could not be loaded.'
+                    : learningDashboard
+                      ? `${completedQuizModules} of ${quizModuleCount} quiz modules completed this semester.`
+                      : 'Loading your learning progress...'}
               </p>
             </div>
 
@@ -2069,20 +2616,26 @@ function App() {
             <div className="right-card">
               <div className="right-heading">
                 <h3>Online Students</h3>
-                <span>● Live</span>
+                <span className="live-label"><Circle size={8} fill="currentColor" aria-hidden="true" /> Live</span>
               </div>
 
-              {students
-                .filter((s) => s.online)
-                .map((student) => (
+              {studentsLoadError ? (
+                <p className="academic-load-error" role="alert">{studentsLoadError}</p>
+              ) : studentsToShow.length === 0 ? (
+                <p className="academic-empty-state">No other students are available yet.</p>
+              ) : studentsToShow.map((student) => (
                   <div className="online-student" key={student.id}>
                     <div className="avatar-wrapper">
-                      <img src={student.avatar} alt="" className="avatar" />
-                      <span className="online-dot" />
+                      <img
+                        src={getFullMediaUrl(student.avatarUrl) || getDefaultAvatar(student.fullName, student.role)}
+                        alt=""
+                        className="avatar"
+                      />
+                      <span className={`online-dot status-${(student.status || 'OFFLINE').toLowerCase()}`} />
                     </div>
                     <div>
-                      <strong>{student.name}</strong>
-                      <small>Online now</small>
+                      <strong>{student.fullName}</strong>
+                      <small>{(student.status || 'OFFLINE').toLowerCase()}</small>
                     </div>
                   </div>
                 ))}
@@ -2103,7 +2656,7 @@ function App() {
             <p className="footer-note">
               College Connect © 2026
               <br />
-              Made for Students & Teachers 💜
+              Made for Students &amp; Teachers
             </p>
           </aside>
         </div>
@@ -2206,10 +2759,10 @@ function App() {
                   value={newResourceType}
                   onChange={(e) => setNewResourceType(e.target.value)}
                 >
-                  <option value="Notes">Study Notes / Lecture Modules</option>
-                  <option value="Question Paper">Previous Exam Question Paper</option>
-                  <option value="Lab Manual">Lab Manual & Code Solutions</option>
-                  <option value="Syllabus">VTU Syllabus & Scheme</option>
+                  <option value="NOTES">Study Notes / Lecture Modules</option>
+                  <option value="QUESTION_PAPER">Previous Exam Question Paper</option>
+                  <option value="LAB_MANUAL">Lab Manual &amp; Code Solutions</option>
+                  <option value="SYLLABUS">VTU Syllabus &amp; Scheme</option>
                 </select>
               </div>
 
@@ -2235,7 +2788,8 @@ function App() {
                 />
                 {newResourceFile && (
                   <span className="file-chosen-name">
-                    📎 Selected: {newResourceFile.name}
+                    <Paperclip size={14} aria-hidden="true" />
+                    <span>Selected: {newResourceFile.name}</span>
                   </span>
                 )}
               </div>

@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1661 >>
+stream
+BT
+/F1 17 Tf
+54 748 Td
+(Module 3: Binary Trees and Binary Search Trees) Tj
+0 -24 Td
+/F2 10 Tf
+(21CS32 Data Structures & Algorithms | Original Lecture Notes) Tj
+0 -24 Td
+/F1 10 Tf
+(LEARNING GOALS) Tj
+0 -16 Td
+(Understand tree terminology, traversals, BST operations, and their costs.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(TREE BASICS) Tj
+0 -16 Td
+(A tree is a connected, acyclic structure. The root has no parent; leaves have no children.) Tj
+0 -16 Td
+(In a binary tree, each node has at most two children. Level i holds at most 2^i nodes.) Tj
+0 -16 Td
+(A tree of height h has at most 2^\(h+1\) - 1 nodes when every level is full.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(TRAVERSALS) Tj
+0 -16 Td
+(Preorder: visit node, left subtree, right subtree. Inorder: left, node, right.) Tj
+0 -16 Td
+(Postorder: left, right, node. Level order uses a queue and visits breadth-first.) Tj
+0 -16 Td
+(Inorder traversal of a Binary Search Tree \(BST\) produces keys in sorted order.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(BINARY SEARCH TREE) Tj
+0 -16 Td
+(Invariant: keys in the left subtree are smaller; keys in the right subtree are larger.) Tj
+0 -16 Td
+(Search, insert, and delete take O\(h\), where h is tree height; a balanced BST is O\(log n\).) Tj
+0 -16 Td
+(A skewed BST can reach height n - 1, making operations O\(n\). Balanced trees control height.) Tj
+0 -16 Td
+(Deletion cases: remove a leaf; replace a one-child node with its child; for two children,) Tj
+0 -16 Td
+(replace with the inorder successor \(minimum key in the right subtree\), then delete it.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(PRACTICE CHECK) Tj
+0 -16 Td
+(Insert 40, 20, 60, 10, 30, 50, 70. Inorder: 10, 20, 30, 40, 50, 60, 70.) Tj
+0 -16 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2109
+%%EOF

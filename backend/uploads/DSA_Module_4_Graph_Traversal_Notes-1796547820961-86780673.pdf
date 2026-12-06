@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1763 >>
+stream
+BT
+/F1 17 Tf
+54 748 Td
+(Module 4: Graphs, BFS and DFS) Tj
+0 -24 Td
+/F2 10 Tf
+(21CS32 Data Structures & Algorithms | Original Lecture Notes) Tj
+0 -24 Td
+/F1 10 Tf
+(LEARNING GOALS) Tj
+0 -16 Td
+(Choose a graph representation and trace breadth-first and depth-first traversal.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(GRAPH REPRESENTATIONS) Tj
+0 -16 Td
+(A graph G = \(V, E\) contains vertices V and edges E. Edges may be directed or undirected;) Tj
+0 -16 Td
+(weighted graphs attach a cost to each edge.) Tj
+0 -16 Td
+(Adjacency matrix: O\(V^2\) space; test an edge in O\(1\). Useful for dense graphs.) Tj
+0 -16 Td
+(Adjacency list: O\(V + E\) space; iterate over a vertex's neighbours efficiently.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(BREADTH-FIRST SEARCH \(BFS\)) Tj
+0 -16 Td
+(Start by marking the source and enqueuing it. Repeatedly dequeue a vertex, then enqueue) Tj
+0 -16 Td
+(each unvisited neighbour. A queue preserves increasing distance from the source.) Tj
+0 -16 Td
+(With adjacency lists, BFS runs in O\(V + E\). In an unweighted graph, it finds shortest paths) Tj
+0 -16 Td
+(by number of edges. Store parent[v] to reconstruct a path.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(DEPTH-FIRST SEARCH \(DFS\)) Tj
+0 -16 Td
+(Visit an unvisited neighbour recursively \(or with an explicit stack\), then backtrack.) Tj
+0 -16 Td
+(DFS also runs in O\(V + E\) with adjacency lists and can identify components and cycles.) Tj
+0 -16 Td
+(For a directed acyclic graph \(DAG\), reverse DFS finishing order gives a topological order.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(TRACE EXERCISE) Tj
+0 -16 Td
+(Edges: A-B, A-C, B-D, B-E, C-F. From A, BFS order \(alphabetical neighbours\): A, B, C, D, E, F.) Tj
+0 -16 Td
+(For a disconnected graph, restart traversal at each still-unvisited vertex to find components.) Tj
+0 -16 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2211
+%%EOF

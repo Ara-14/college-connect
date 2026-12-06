@@ -37,6 +37,16 @@ Thumbs.db
 # Uploaded media (local dev uploads)
 backend/uploads/*
 !backend/uploads/.gitkeep
+!backend/uploads/DSA_Module_1_2_Notes.pdf
+!backend/uploads/DSA_Model_Question_Paper_2025.pdf
+!backend/uploads/USP_Module_1_Unix_Architecture_Notes.pdf
+!backend/uploads/USP_IPC_Signals_Notes.pdf
+!backend/uploads/AWS_Cloud_Computing_Lab_Manual.pdf
+!backend/uploads/DBMS_Normalization_SQL_Notes.pdf
+!backend/uploads/DSA_Module_3_Binary_Trees_Notes-*.pdf
+!backend/uploads/DSA_Module_4_Graph_Traversal_Notes-*.pdf
+!backend/uploads/DSA_Module_5_Sorting_Searching_Notes-*.pdf
+!backend/uploads/DSA_Modules_1_to_5_Practice_Set-*.pdf
 
 # Docker volumes
 postgres_data/

@@ -21,6 +21,8 @@ router.post('/register', async (req, res, next) => {
       username,
       fullName,
       password,
+      college,
+      collegeName: requestedCollegeName,
       role = 'STUDENT',
       department = 'Computer Science & Engineering',
       semester = '5th Sem',
@@ -31,6 +33,9 @@ router.post('/register', async (req, res, next) => {
       avatarUrl = '',
       officeHours = '',
     } = req.body
+
+    const collegeName = [requestedCollegeName, college]
+      .find((value) => typeof value === 'string' && value.trim())?.trim() || null
 
     if (!email || !username || !fullName || !password) {
       return res.status(400).json({ error: 'Email, username, fullName, and password are required.' })
@@ -58,6 +63,7 @@ router.post('/register', async (req, res, next) => {
         username: username.toLowerCase().trim(),
         fullName: fullName.trim(),
         passwordHash,
+        collegeName,
         role: role.toUpperCase() === 'FACULTY' ? 'FACULTY' : 'STUDENT',
         department: department.trim(),
         semester: semester.trim(),
@@ -77,6 +83,7 @@ router.post('/register', async (req, res, next) => {
         email: true,
         username: true,
         fullName: true,
+        collegeName: true,
         role: true,
         department: true,
         semester: true,
@@ -139,6 +146,7 @@ router.post('/login', async (req, res, next) => {
       email: user.email,
       username: user.username,
       fullName: user.fullName,
+      collegeName: user.collegeName,
       role: user.role,
       department: user.department,
       semester: user.semester,
@@ -191,6 +199,7 @@ router.patch('/profile', authenticate, async (req, res, next) => {
         email: true,
         username: true,
         fullName: true,
+        collegeName: true,
         role: true,
         department: true,
         semester: true,
@@ -233,6 +242,7 @@ router.post('/avatar', authenticate, imageUploadMiddleware.single('avatar'), asy
         email: true,
         username: true,
         fullName: true,
+        collegeName: true,
         role: true,
         department: true,
         semester: true,

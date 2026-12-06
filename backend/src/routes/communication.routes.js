@@ -23,7 +23,9 @@ const publicAnonymousMessage = (message, viewerId) => ({
   attachments: [],
   readReceipts: undefined,
   replyTo: message.replyTo
-    ? message.replyTo.isHidden || message.replyTo.isDeleted
+    ? message.replyTo.isDeleted
+      ? null
+      : message.replyTo.isHidden
       ? {
           id: message.replyTo.id,
           content: 'This message is unavailable.',
@@ -155,6 +157,7 @@ router.get('/conversations', async (req, res, next) => {
               },
             },
             messages: {
+              where: { isDeleted: false },
               orderBy: { createdAt: 'desc' },
               take: 1,
               include: {
@@ -227,7 +230,7 @@ router.get('/conversations', async (req, res, next) => {
           })),
           otherMember,
           latestMessage: conv.messages[0] || null,
-          pinnedMessage: conv.pinnedMessage || null,
+          pinnedMessage: conv.pinnedMessage?.isDeleted ? null : conv.pinnedMessage || null,
           unreadCount,
         }
         if (conv.freeToTalkKey === 'FREE_TO_TALK') {
@@ -785,6 +788,7 @@ router.get('/conversations/:id/messages', async (req, res, next) => {
     const parsedLimit = Number.parseInt(limit, 10)
     const where = {
       conversationId: id,
+      isDeleted: false,
       ...(isFreeToTalk && { isHidden: false }),
       ...(filters.length > 0 && { AND: filters }),
       ...(before && { createdAt: { lt: new Date(before) } }),
@@ -1255,12 +1259,18 @@ router.delete('/messages/:id', async (req, res, next) => {
     }
 
     // Soft delete to maintain thread integrity
-    const deleted = await prisma.message.update({
-      where: { id },
-      data: {
-        isDeleted: true,
-        content: 'This message was deleted.',
-      },
+    await prisma.$transaction(async (tx) => {
+      await tx.message.update({
+        where: { id },
+        data: {
+          isDeleted: true,
+          content: '',
+        },
+      })
+      await tx.conversation.updateMany({
+        where: { id: message.conversationId, pinnedMessageId: id },
+        data: { pinnedMessageId: null },
+      })
     })
 
     const io = req.app.get('io')
@@ -1623,7 +1633,7 @@ router.post('/free-to-talk/reports/:reportId/actions', async (req, res, next) =>
           where: { id: report.messageId },
           data: normalizedAction === 'HIDE'
             ? { isHidden: true }
-            : { isDeleted: true, content: 'This message was removed by moderators.' },
+            : { isDeleted: true, content: '' },
         })
       }
       if (normalizedAction === 'SUSPEND') {

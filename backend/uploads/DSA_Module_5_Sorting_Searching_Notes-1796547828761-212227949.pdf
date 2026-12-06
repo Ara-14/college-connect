@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1734 >>
+stream
+BT
+/F1 17 Tf
+54 748 Td
+(Module 5: Sorting and Searching Revision Notes) Tj
+0 -24 Td
+/F2 10 Tf
+(21CS32 Data Structures & Algorithms | Original Revision Guide) Tj
+0 -24 Td
+/F1 10 Tf
+(SEARCHING) Tj
+0 -16 Td
+(Linear search checks each item: O\(n\) time, O\(1\) extra space; works on unsorted data.) Tj
+0 -16 Td
+(Binary search requires sorted data. Compare with the middle and discard half each step:) Tj
+0 -16 Td
+(O\(log n\) time and O\(1\) extra space iteratively. Use mid = low + floor\(\(high - low\) / 2\).) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(SORTING SUMMARY) Tj
+0 -16 Td
+(Insertion sort: best O\(n\), worst O\(n^2\); stable and in-place; useful for small/nearly sorted data.) Tj
+0 -16 Td
+(Merge sort: O\(n log n\) in all cases; stable; array version needs O\(n\) extra space.) Tj
+0 -16 Td
+(Quicksort: average O\(n log n\), worst O\(n^2\); usually in-place; pivot choice affects partitions.) Tj
+0 -16 Td
+(Heap sort: O\(n log n\) in all cases; in-place; not stable. Build a max-heap for ascending order.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(KEY TERMS) Tj
+0 -16 Td
+(Stable sorting preserves the relative order of records with equal keys.) Tj
+0 -16 Td
+(In-place sorting uses constant auxiliary storage \(ignoring recursion stack, if any\).) Tj
+0 -16 Td
+(Comparison sorts have a worst-case lower bound of Omega\(n log n\) comparisons.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(QUICKSORT PARTITION OUTLINE) Tj
+0 -16 Td
+(Choose a pivot; rearrange smaller keys to its left and larger keys to its right; recurse on) Tj
+0 -16 Td
+(the two partitions. Balanced partitions give logarithmic recursion depth.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(BINARY SEARCH CHECK) Tj
+0 -16 Td
+(For [4, 9, 13, 18, 27, 31], searching for 27 checks 18, then 27: index 4 \(zero-based\).) Tj
+0 -16 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2182
+%%EOF
