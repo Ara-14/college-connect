@@ -1218,9 +1218,9 @@ function App() {
             <svg className="tide-water" viewBox="0 0 1440 900" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="tide-water-gradient" x1="0" y1="0" x2="0.6" y2="1">
-                  <stop offset="0%" stopColor="#4F46E5" />
-                  <stop offset="55%" stopColor="#7C3AED" />
-                  <stop offset="100%" stopColor="#312E81" />
+                  <stop offset="0%" stopColor="#18A45B" />
+                  <stop offset="55%" stopColor="#52C878" />
+                  <stop offset="100%" stopColor="#107744" />
                 </linearGradient>
               </defs>
               <path

@@ -1894,8 +1894,8 @@ input:checked + .cc-slider:before {
 }
 
 .app-layout .communication-page .cc-comm-dashboard {
-  border-color: #E4E7F2;
-  background: #F6F7FB;
+  border-color: #e3eae4;
+  background: #f4f7f4;
 }
 
 .app-layout .communication-page .cc-comm-subnav,
@@ -1907,24 +1907,24 @@ input:checked + .cc-slider:before {
 .app-layout .communication-page .cc-composer-area,
 .app-layout .communication-page .cc-chat-header,
 .app-layout .communication-page .cc-mobile-back-bar {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout .communication-page .cc-comm-body,
 .app-layout .communication-page .cc-messages-container {
-  background: #F6F7FB;
-  color: #111827;
+  background: #f4f7f4;
+  color: #27352b;
 }
 
 .app-layout .communication-page .cc-subnav-item.active,
 .app-layout .communication-page .cc-conv-item.selected,
 .app-layout .communication-page .cc-tab-pill.active,
 .app-layout .communication-page .cc-icon-btn.active {
-  border-color: #4F46E5;
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  border-color: #18A45B;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 .app-layout .communication-page .cc-filter-tabs,
@@ -1933,77 +1933,77 @@ input:checked + .cc-slider:before {
 .app-layout .communication-page .cc-icon-btn:hover,
 .app-layout .communication-page .cc-you-pill,
 .app-layout .communication-page .cc-staged-file-pill {
-  background: #EEF0F8;
-  color: #64748B;
+  background: #f2f7f3;
+  color: #718075;
 }
 
 .app-layout .communication-page .cc-conv-title,
 .app-layout .communication-page .cc-header-name-row h3,
 .app-layout .communication-page .cc-msg-sender-name {
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout .communication-page .cc-composer-form {
-  border-color: #D1D6E6;
-  background: #EEF0F8;
+  border-color: #d4dfd6;
+  background: #f2f7f3;
 }
 
 .app-layout .communication-page .cc-composer-form:focus-within {
-  border-color: #4F46E5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
+  border-color: #18A45B;
+  box-shadow: 0 0 0 3px rgba(24, 164, 91, 0.10);
 }
 
 .app-layout .communication-page .cc-composer-input,
 .app-layout .communication-page .cc-chat-search-bar input,
 .app-layout .communication-page .cc-conv-search-bar input {
-  color: #111827;
-  caret-color: #4F46E5;
+  color: #27352b;
+  caret-color: #18A45B;
 }
 
 .app-layout .communication-page .cc-composer-input::placeholder,
 .app-layout .communication-page .cc-chat-search-bar input::placeholder,
 .app-layout .communication-page .cc-conv-search-bar input::placeholder {
-  color: #64748B;
+  color: #718075;
 }
 
 .app-layout .communication-page .bubble-me,
 .app-layout .communication-page .cc-send-btn,
 .app-layout .communication-page .cc-btn-create-chat,
 .app-layout .communication-page .cc-btn-primary {
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  background: linear-gradient(135deg, #137343, #18A45B);
   color: #FFFFFF;
 }
 
 .app-layout .communication-page .bubble-other {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout .communication-page .cc-reply-quote,
 .app-layout .communication-page .cc-attachment-card {
-  border-color: #E4E7F2;
-  background: #EEF0F8;
-  color: #64748B;
+  border-color: #e3eae4;
+  background: #f2f7f3;
+  color: #718075;
 }
 
 .app-layout .communication-page .cc-message-tag-filters,
 .app-layout .communication-page .cc-tag-chip {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout .communication-page .cc-tag-filter-chip:hover,
 .app-layout .communication-page .cc-tag-filter-chip.selected {
-  border-color: #4F46E5;
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  border-color: #18A45B;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-comm-dashboard {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #0D1017;
+  background: #111512;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-comm-subnav,
@@ -2016,23 +2016,23 @@ html[data-theme='dark'] .app-layout .communication-page .cc-composer-area,
 html[data-theme='dark'] .app-layout .communication-page .cc-chat-header,
 html[data-theme='dark'] .app-layout .communication-page .cc-mobile-back-bar {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #121620;
-  color: #F8FAFC;
+  background: #191e1a;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-comm-body,
 html[data-theme='dark'] .app-layout .communication-page .cc-messages-container {
-  background: #0D1017;
-  color: #F8FAFC;
+  background: #111512;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-subnav-item.active,
 html[data-theme='dark'] .app-layout .communication-page .cc-conv-item.selected,
 html[data-theme='dark'] .app-layout .communication-page .cc-tab-pill.active,
 html[data-theme='dark'] .app-layout .communication-page .cc-icon-btn.active {
-  border-color: #6366F1;
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  border-color: #52C878;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-filter-tabs,
@@ -2041,72 +2041,72 @@ html[data-theme='dark'] .app-layout .communication-page .cc-conv-item:hover,
 html[data-theme='dark'] .app-layout .communication-page .cc-icon-btn:hover,
 html[data-theme='dark'] .app-layout .communication-page .cc-you-pill,
 html[data-theme='dark'] .app-layout .communication-page .cc-staged-file-pill {
-  background: #1F2636;
-  color: #94A3B8;
+  background: #2b332d;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-conv-title,
 html[data-theme='dark'] .app-layout .communication-page .cc-header-name-row h3,
 html[data-theme='dark'] .app-layout .communication-page .cc-msg-sender-name {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-composer-form {
   border-color: rgba(255, 255, 255, 0.15);
-  background: #171C28;
+  background: #202622;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-composer-form:focus-within {
-  border-color: #6366F1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  border-color: #52C878;
+  box-shadow: 0 0 0 3px rgba(82, 200, 120, 0.18);
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-composer-input,
 html[data-theme='dark'] .app-layout .communication-page .cc-chat-search-bar input,
 html[data-theme='dark'] .app-layout .communication-page .cc-conv-search-bar input {
-  color: #F8FAFC;
-  caret-color: #A5B4FC;
+  color: #f5f7f5;
+  caret-color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-composer-input::placeholder,
 html[data-theme='dark'] .app-layout .communication-page .cc-chat-search-bar input::placeholder,
 html[data-theme='dark'] .app-layout .communication-page .cc-conv-search-bar input::placeholder {
-  color: #94A3B8;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .bubble-me,
 html[data-theme='dark'] .app-layout .communication-page .cc-send-btn,
 html[data-theme='dark'] .app-layout .communication-page .cc-btn-create-chat,
 html[data-theme='dark'] .app-layout .communication-page .cc-btn-primary {
-  background: linear-gradient(135deg, #4F46E5, #6D28D9);
+  background: linear-gradient(135deg, #18A45B, #137343);
   color: #FFFFFF;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .bubble-other {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
-  color: #F8FAFC;
+  background: #2b332d;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-reply-quote,
 html[data-theme='dark'] .app-layout .communication-page .cc-attachment-card {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
-  color: #94A3B8;
+  background: #2b332d;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-message-tag-filters,
 html[data-theme='dark'] .app-layout .communication-page .cc-tag-chip {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #171C28;
-  color: #F8FAFC;
+  background: #202622;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-tag-filter-chip:hover,
 html[data-theme='dark'] .app-layout .communication-page .cc-tag-filter-chip.selected {
-  border-color: #6366F1;
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  border-color: #52C878;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-status-dot.online {
@@ -2843,8 +2843,8 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-comm-dashboard,
 .app-layout:not([data-theme='dark']) .cc-comm-body,
 .app-layout:not([data-theme='dark']) .cc-directory-page {
-  background: #F6F7FB;
-  color: #111827;
+  background: #f4f7f4;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .communication-page .cc-comm-dashboard,
@@ -2860,9 +2860,9 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-modal-card,
 .app-layout:not([data-theme='dark']) .cc-dropdown-menu,
 .app-layout:not([data-theme='dark']) .cc-audio-attachment {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-comm-subnav,
@@ -2873,11 +2873,11 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-faculty-card:hover,
 .app-layout:not([data-theme='dark']) .cc-student-card:hover,
 .app-layout:not([data-theme='dark']) .cc-menu-item:hover {
-  background: #EEF0F8;
+  background: #f2f7f3;
 }
 
 .app-layout:not([data-theme='dark']) .cc-messages-container {
-  background: #F6F7FB;
+  background: #f4f7f4;
 }
 
 .app-layout:not([data-theme='dark']) .cc-conv-item.selected,
@@ -2886,9 +2886,9 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-icon-btn.active,
 .app-layout:not([data-theme='dark']) .cc-type-chip.active,
 .app-layout:not([data-theme='dark']) .cc-member-select-item.selected {
-  background: rgba(79, 70, 229, 0.10);
-  border-color: #4F46E5;
-  color: #4338CA;
+  background: rgba(24, 164, 91, 0.10);
+  border-color: #18A45B;
+  color: #137343;
 }
 
 .app-layout:not([data-theme='dark']) .cc-subnav-item,
@@ -2904,7 +2904,7 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-empty-state,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-title p,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-privacy {
-  color: #64748B;
+  color: #718075;
 }
 
 .app-layout:not([data-theme='dark']) .cc-header-name-row h3,
@@ -2915,7 +2915,7 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-ann-title-wrap,
 .app-layout:not([data-theme='dark']) .cc-settings-section h4,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-title h2 {
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-message-bubble.bubble-me,
@@ -2923,7 +2923,7 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-btn-create-chat,
 .app-layout:not([data-theme='dark']) .cc-btn-primary,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-form button {
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  background: linear-gradient(135deg, #137343, #18A45B);
   color: #FFFFFF;
 }
 
@@ -2931,13 +2931,13 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-reply-quote,
 .app-layout:not([data-theme='dark']) .cc-attachment-card,
 .app-layout:not([data-theme='dark']) .cc-bubble-toolbar {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-message-row.other .cc-message-bubble {
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-message-row.self .cc-bubble-meta {
@@ -2955,10 +2955,10 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-modal-form textarea,
 .app-layout:not([data-theme='dark']) .cc-modal-form select,
 .app-layout:not([data-theme='dark']) .cc-edit-input {
-  border-color: #D1D6E6;
+  border-color: #d4dfd6;
   background-color: #FFFFFF;
-  color: #111827;
-  caret-color: #4F46E5;
+  color: #27352b;
+  caret-color: #18A45B;
 }
 
 .app-layout:not([data-theme='dark']) .cc-chat-window .cc-composer-input::placeholder,
@@ -2966,48 +2966,48 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 .app-layout:not([data-theme='dark']) .cc-modal-form input::placeholder,
 .app-layout:not([data-theme='dark']) .cc-modal-form textarea::placeholder,
 .app-layout:not([data-theme='dark']) .cc-edit-input::placeholder {
-  color: #64748B;
+  color: #718075;
 }
 
 .app-layout:not([data-theme='dark']) .cc-composer-form:focus-within,
 .app-layout:not([data-theme='dark']) .cc-input:focus,
 .app-layout:not([data-theme='dark']) .cc-modal-form :focus {
-  border-color: #4F46E5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
+  border-color: #18A45B;
+  box-shadow: 0 0 0 3px rgba(24, 164, 91, 0.10);
 }
 
 .app-layout:not([data-theme='dark']) .cc-personal-ai-icon,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-question,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-empty > svg {
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 .app-layout:not([data-theme='dark']) .cc-personal-ai-question {
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-personal-ai-source,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-empty code,
 .app-layout:not([data-theme='dark']) .cc-personal-ai-answer > span svg {
-  color: #4338CA;
+  color: #137343;
 }
 
 .app-layout:not([data-theme='dark']) .cc-tag-chip {
-  border-color: #D1D6E6;
+  border-color: #d4dfd6;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 .app-layout:not([data-theme='dark']) .cc-tag-filter-chip:hover,
 .app-layout:not([data-theme='dark']) .cc-tag-filter-chip.selected {
-  border-color: #4F46E5;
-  color: #4338CA;
+  border-color: #18A45B;
+  color: #137343;
 }
 
 .app-layout:not([data-theme='dark']) .cc-tag-filter-chip.selected {
-  background: rgba(79, 70, 229, 0.10);
-  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.10);
+  background: rgba(24, 164, 91, 0.10);
+  box-shadow: 0 0 0 2px rgba(24, 164, 91, 0.10);
 }
 
 .app-layout:not([data-theme='dark']) .cc-status-dot.online {
@@ -3030,8 +3030,8 @@ html[data-theme='dark'] .app-layout .communication-page .cc-comm-dashboard,
 html[data-theme='dark'] .app-layout .cc-comm-dashboard,
 html[data-theme='dark'] .app-layout .cc-comm-body,
 html[data-theme='dark'] .app-layout .cc-directory-page {
-  background: #0D1017;
-  color: #F8FAFC;
+  background: #111512;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .communication-page .cc-comm-dashboard,
@@ -3048,8 +3048,8 @@ html[data-theme='dark'] .app-layout .cc-modal-card,
 html[data-theme='dark'] .app-layout .cc-dropdown-menu,
 html[data-theme='dark'] .app-layout .cc-audio-attachment {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #171C28;
-  color: #F8FAFC;
+  background: #202622;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-comm-subnav,
@@ -3060,11 +3060,11 @@ html[data-theme='dark'] .app-layout .cc-conv-item:hover,
 html[data-theme='dark'] .app-layout .cc-faculty-card:hover,
 html[data-theme='dark'] .app-layout .cc-student-card:hover,
 html[data-theme='dark'] .app-layout .cc-menu-item:hover {
-  background: #1F2636;
+  background: #2b332d;
 }
 
 html[data-theme='dark'] .app-layout .cc-messages-container {
-  background: #0D1017;
+  background: #111512;
 }
 
 html[data-theme='dark'] .app-layout .cc-conv-item.selected,
@@ -3073,9 +3073,9 @@ html[data-theme='dark'] .app-layout .cc-tab-pill.active,
 html[data-theme='dark'] .app-layout .cc-icon-btn.active,
 html[data-theme='dark'] .app-layout .cc-type-chip.active,
 html[data-theme='dark'] .app-layout .cc-member-select-item.selected {
-  background: rgba(99, 102, 241, 0.18);
-  border-color: #6366F1;
-  color: #A5B4FC;
+  background: rgba(82, 200, 120, 0.18);
+  border-color: #52C878;
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .cc-subnav-item,
@@ -3091,7 +3091,7 @@ html[data-theme='dark'] .app-layout .cc-toggle-info p,
 html[data-theme='dark'] .app-layout .cc-empty-state,
 html[data-theme='dark'] .app-layout .cc-personal-ai-title p,
 html[data-theme='dark'] .app-layout .cc-personal-ai-privacy {
-  color: #94A3B8;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .cc-header-name-row h3,
@@ -3102,7 +3102,7 @@ html[data-theme='dark'] .app-layout .cc-student-info h4,
 html[data-theme='dark'] .app-layout .cc-ann-title-wrap,
 html[data-theme='dark'] .app-layout .cc-settings-section h4,
 html[data-theme='dark'] .app-layout .cc-personal-ai-title h2 {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-message-bubble.bubble-me,
@@ -3110,7 +3110,7 @@ html[data-theme='dark'] .app-layout .cc-send-btn,
 html[data-theme='dark'] .app-layout .cc-btn-create-chat,
 html[data-theme='dark'] .app-layout .cc-btn-primary,
 html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
-  background: linear-gradient(135deg, #4F46E5, #6D28D9);
+  background: linear-gradient(135deg, #18A45B, #137343);
   color: #FFFFFF;
 }
 
@@ -3119,12 +3119,12 @@ html[data-theme='dark'] .app-layout .cc-reply-quote,
 html[data-theme='dark'] .app-layout .cc-attachment-card,
 html[data-theme='dark'] .app-layout .cc-bubble-toolbar {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
-  color: #F8FAFC;
+  background: #2b332d;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-message-row.other .cc-message-bubble {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-conv-search-bar,
@@ -3139,9 +3139,9 @@ html[data-theme='dark'] .app-layout .cc-modal-form textarea,
 html[data-theme='dark'] .app-layout .cc-modal-form select,
 html[data-theme='dark'] .app-layout .cc-edit-input {
   border-color: rgba(255, 255, 255, 0.15);
-  background-color: #171C28;
-  color: #F8FAFC;
-  caret-color: #A5B4FC;
+  background-color: #202622;
+  color: #f5f7f5;
+  caret-color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .cc-chat-window .cc-composer-input::placeholder,
@@ -3149,41 +3149,41 @@ html[data-theme='dark'] .app-layout .cc-input::placeholder,
 html[data-theme='dark'] .app-layout .cc-modal-form input::placeholder,
 html[data-theme='dark'] .app-layout .cc-modal-form textarea::placeholder,
 html[data-theme='dark'] .app-layout .cc-edit-input::placeholder {
-  color: #94A3B8;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .cc-personal-ai-icon,
 html[data-theme='dark'] .app-layout .cc-personal-ai-question,
 html[data-theme='dark'] .app-layout .cc-personal-ai-empty > svg {
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .cc-personal-ai-question {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-personal-ai-source,
 html[data-theme='dark'] .app-layout .cc-personal-ai-empty code,
 html[data-theme='dark'] .app-layout .cc-personal-ai-answer > span svg {
-  color: #A5B4FC;
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .cc-tag-chip {
   border-color: rgba(255, 255, 255, 0.15);
-  background: #171C28;
-  color: #F8FAFC;
+  background: #202622;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-tag-filter-chip:hover,
 html[data-theme='dark'] .app-layout .cc-tag-filter-chip.selected {
-  border-color: #6366F1;
-  color: #A5B4FC;
+  border-color: #52C878;
+  color: #86D69D;
 }
 
 html[data-theme='dark'] .app-layout .cc-tag-filter-chip.selected {
-  background: rgba(99, 102, 241, 0.18);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18);
+  background: rgba(82, 200, 120, 0.18);
+  box-shadow: 0 0 0 2px rgba(82, 200, 120, 0.18);
 }
 
 html[data-theme='dark'] .app-layout .cc-status-dot.online {
@@ -3205,8 +3205,8 @@ html[data-theme='dark'] .app-layout .cc-role-badge.faculty {
 html[data-theme='dark'] .app-layout .cc-ftt-policy-card,
 html[data-theme='dark'] .app-layout .cc-ftt-review-card {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #171C28;
-  color: #F8FAFC;
+  background: #202622;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-ftt-policy-notice,
@@ -3215,20 +3215,20 @@ html[data-theme='dark'] .app-layout .cc-ftt-review-section > label,
 html[data-theme='dark'] .app-layout .cc-ftt-review-card > label,
 html[data-theme='dark'] .app-layout .cc-ftt-review-card > p,
 html[data-theme='dark'] .app-layout .cc-ftt-appeal-status p {
-  color: #94A3B8;
+  color: #aab2ac;
 }
 
 html[data-theme='dark'] .app-layout .cc-ftt-policy-card h2,
 html[data-theme='dark'] .app-layout .cc-ftt-policy-card h3,
 html[data-theme='dark'] .app-layout .cc-ftt-review-section h4,
 html[data-theme='dark'] .app-layout .cc-ftt-review-section h4 {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html[data-theme='dark'] .app-layout .cc-ftt-review-card .cc-input {
   border-color: rgba(255, 255, 255, 0.15);
-  background: #0D1017;
-  color: #F8FAFC;
+  background: #111512;
+  color: #f5f7f5;
 }
 
 .cc-tag-count {
@@ -3982,8 +3982,8 @@ html[data-theme='dark'] .app-layout .communication-page .cc-composer-btn:hover {
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-comm-dashboard {
-  border-color: #E4E7F2;
-  background: #F6F7FB;
+  border-color: #e3eae4;
+  background: #f4f7f4;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-comm-subnav,
@@ -3995,24 +3995,24 @@ html:root:not([data-theme='dark']) .app-layout .communication-page .cc-chat-sear
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-composer-area,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-chat-header,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-mobile-back-bar {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-comm-body,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-messages-container {
-  background: #F6F7FB;
-  color: #111827;
+  background: #f4f7f4;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-subnav-item.active,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-item.selected,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tab-pill.active,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-icon-btn.active {
-  border-color: #4F46E5;
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  border-color: #18A45B;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-filter-tabs,
@@ -4021,77 +4021,77 @@ html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-item
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-icon-btn:hover,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-you-pill,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-staged-file-pill {
-  background: #EEF0F8;
-  color: #64748B;
+  background: #f2f7f3;
+  color: #718075;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-title,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-header-name-row h3,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-msg-sender-name {
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-composer-form {
-  border-color: #D1D6E6;
-  background: #EEF0F8;
+  border-color: #d4dfd6;
+  background: #f2f7f3;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-composer-form:focus-within {
-  border-color: #4F46E5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.10);
+  border-color: #18A45B;
+  box-shadow: 0 0 0 3px rgba(24, 164, 91, 0.10);
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-composer-input,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-chat-search-bar input,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-search-bar input {
-  color: #111827;
-  caret-color: #4F46E5;
+  color: #27352b;
+  caret-color: #18A45B;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-composer-input::placeholder,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-chat-search-bar input::placeholder,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-search-bar input::placeholder {
-  color: #64748B;
+  color: #718075;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .bubble-me,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-send-btn,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-btn-create-chat,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-btn-primary {
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  background: linear-gradient(135deg, #137343, #18A45B);
   color: #FFFFFF;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .bubble-other {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-reply-quote,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-attachment-card {
-  border-color: #E4E7F2;
-  background: #EEF0F8;
-  color: #64748B;
+  border-color: #e3eae4;
+  background: #f2f7f3;
+  color: #718075;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-message-tag-filters,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-chip {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-filter-chip:hover,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-filter-chip.selected {
-  border-color: #4F46E5;
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  border-color: #18A45B;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-comm-dashboard {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #0D1017;
+  background: #111512;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-comm-subnav,
@@ -4104,23 +4104,23 @@ html:root[data-theme='dark'] .app-layout .communication-page .cc-composer-area,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-chat-header,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-mobile-back-bar {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #121620;
-  color: #F8FAFC;
+  background: #191e1a;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-comm-body,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-messages-container {
-  background: #0D1017;
-  color: #F8FAFC;
+  background: #111512;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-subnav-item.active,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-item.selected,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tab-pill.active,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-icon-btn.active {
-  border-color: #6366F1;
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  border-color: #52C878;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-filter-tabs,
@@ -4129,72 +4129,72 @@ html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-item:hover
 html:root[data-theme='dark'] .app-layout .communication-page .cc-icon-btn:hover,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-you-pill,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-staged-file-pill {
-  background: #1F2636;
-  color: #94A3B8;
+  background: #2b332d;
+  color: #aab2ac;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-title,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-header-name-row h3,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-msg-sender-name {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-composer-form {
   border-color: rgba(255, 255, 255, 0.15);
-  background: #171C28;
+  background: #202622;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-composer-form:focus-within {
-  border-color: #6366F1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  border-color: #52C878;
+  box-shadow: 0 0 0 3px rgba(82, 200, 120, 0.18);
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-composer-input,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-chat-search-bar input,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-search-bar input {
-  color: #F8FAFC;
-  caret-color: #A5B4FC;
+  color: #f5f7f5;
+  caret-color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-composer-input::placeholder,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-chat-search-bar input::placeholder,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-search-bar input::placeholder {
-  color: #94A3B8;
+  color: #aab2ac;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .bubble-me,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-send-btn,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-btn-create-chat,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-btn-primary {
-  background: linear-gradient(135deg, #4F46E5, #6D28D9);
+  background: linear-gradient(135deg, #18A45B, #137343);
   color: #FFFFFF;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .bubble-other {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
-  color: #F8FAFC;
+  background: #2b332d;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-reply-quote,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-attachment-card {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
-  color: #94A3B8;
+  background: #2b332d;
+  color: #aab2ac;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-message-tag-filters,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-chip {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #171C28;
-  color: #F8FAFC;
+  background: #202622;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-filter-chip:hover,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-filter-chip.selected {
-  border-color: #6366F1;
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  border-color: #52C878;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-status-dot.online {
@@ -4204,46 +4204,46 @@ html:root[data-theme='dark'] .app-layout .communication-page .cc-status-dot.onli
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-icon,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-question,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-empty > svg {
-  background: rgba(79, 70, 229, 0.10);
-  color: #4338CA;
+  background: rgba(24, 164, 91, 0.10);
+  color: #137343;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-question {
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-source,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-empty code,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-answer > span svg {
-  color: #4338CA;
+  color: #137343;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-form textarea {
-  caret-color: #4F46E5;
+  caret-color: #18A45B;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-personal-ai-form button {
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
+  background: linear-gradient(135deg, #137343, #18A45B);
   color: #FFFFFF;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-conv-item.selected {
-  box-shadow: inset 3px 0 #4F46E5;
+  box-shadow: inset 3px 0 #18A45B;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-suggestion-menu {
-  border-color: #E4E7F2;
+  border-color: #e3eae4;
   background: #FFFFFF;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-suggestion {
-  color: #111827;
+  color: #27352b;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-suggestion:hover,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-tag-suggestion.active {
-  border-color: #E4E7F2;
-  background: #EEF0F8;
+  border-color: #e3eae4;
+  background: #f2f7f3;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-modal-form input:not([type='file']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
@@ -4251,61 +4251,61 @@ html:root:not([data-theme='dark']) .app-layout .communication-page .cc-modal-for
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-modal-form select,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-input,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-edit-input {
-  border-color: #D1D6E6;
+  border-color: #d4dfd6;
   background-color: #FFFFFF;
-  color: #111827;
-  caret-color: #4F46E5;
+  color: #27352b;
+  caret-color: #18A45B;
 }
 
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-modal-form :focus,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-input:focus,
 html:root:not([data-theme='dark']) .app-layout .communication-page .cc-edit-input:focus {
-  border-color: #4F46E5;
+  border-color: #18A45B;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-icon,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-question,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-empty > svg {
-  background: rgba(99, 102, 241, 0.18);
-  color: #A5B4FC;
+  background: rgba(82, 200, 120, 0.18);
+  color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-question {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-source,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-empty code,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-answer > span svg {
-  color: #A5B4FC;
+  color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-form textarea {
-  caret-color: #A5B4FC;
+  caret-color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-personal-ai-form button {
-  background: linear-gradient(135deg, #4F46E5, #6D28D9);
+  background: linear-gradient(135deg, #18A45B, #137343);
   color: #FFFFFF;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-conv-item.selected {
-  box-shadow: inset 3px 0 #6366F1;
+  box-shadow: inset 3px 0 #52C878;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-suggestion-menu {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #171C28;
+  background: #202622;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-suggestion {
-  color: #F8FAFC;
+  color: #f5f7f5;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-suggestion:hover,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-tag-suggestion.active {
   border-color: rgba(255, 255, 255, 0.08);
-  background: #1F2636;
+  background: #2b332d;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-modal-form input:not([type='file']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
@@ -4314,13 +4314,13 @@ html:root[data-theme='dark'] .app-layout .communication-page .cc-modal-form sele
 html:root[data-theme='dark'] .app-layout .communication-page .cc-input,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-edit-input {
   border-color: rgba(255, 255, 255, 0.15);
-  background-color: #171C28;
-  color: #F8FAFC;
-  caret-color: #A5B4FC;
+  background-color: #202622;
+  color: #f5f7f5;
+  caret-color: #86D69D;
 }
 
 html:root[data-theme='dark'] .app-layout .communication-page .cc-modal-form :focus,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-input:focus,
 html:root[data-theme='dark'] .app-layout .communication-page .cc-edit-input:focus {
-  border-color: #6366F1;
+  border-color: #52C878;
 }

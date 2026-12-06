@@ -1,9 +1,9 @@
 .academic-hub {
-  --academic-accent: #4F46E5;
-  --academic-accent-text: #4338CA;
-  --academic-accent-soft: rgba(79, 70, 229, 0.10);
+  --academic-accent: #18A45B;
+  --academic-accent-text: #137343;
+  --academic-accent-soft: rgba(24, 164, 91, 0.10);
   --academic-card: var(--bg-card, #FFFFFF);
-  --academic-muted: var(--text-muted, #64748B);
+  --academic-muted: var(--text-muted, #718075);
   width: 100%;
   padding: 28px clamp(16px, 3vw, 36px) 48px;
   color: var(--text-main, #f5f7f5);
@@ -227,11 +227,11 @@
 @keyframes academic-spin { to { transform: rotate(360deg); } }
 
 html[data-theme='dark'] .academic-hub {
-  --academic-accent: #6366F1;
-  --academic-accent-text: #A5B4FC;
-  --academic-accent-soft: rgba(99, 102, 241, 0.18);
-  --academic-card: #171C28;
-  --academic-muted: #94A3B8;
+  --academic-accent: #52C878;
+  --academic-accent-text: #86D69D;
+  --academic-accent-soft: rgba(82, 200, 120, 0.18);
+  --academic-card: #202622;
+  --academic-muted: #aab2ac;
 }
 
 html[data-theme='dark'] .academic-alert-success {
@@ -241,7 +241,7 @@ html[data-theme='dark'] .academic-alert-success {
 }
 
 html[data-theme='dark'] .academic-primary-button {
-  background: #4F46E5;
+  background: #18A45B;
   color: #FFFFFF;
 }
 
