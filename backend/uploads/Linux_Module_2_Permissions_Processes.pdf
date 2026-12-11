@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1222 >>
+stream
+BT
+/F1 18 Tf
+54 748 Td
+(Linux Fundamentals - Module 2) Tj
+0 -22 Td
+/F2 11 Tf
+(College Connect Study Notes | Permissions and Processes) Tj
+0 -18 Td
+/F1 11 Tf
+(______________________________________________________________________) Tj
+0 -22 Td
+(1. Ownership and Permissions) Tj
+0 -17 Td
+(   - Permissions apply to owner, group, and other users.) Tj
+0 -17 Td
+(   - chmod 640 file grants owner read/write, group read, and no access to others.) Tj
+0 -17 Td
+(   - chown changes ownership; sudo runs a permitted command with elevated rights.) Tj
+0 -17 Td
+0 -14 Td
+(2. Processes and Jobs) Tj
+0 -17 Td
+(   - ps and top inspect processes; kill sends a signal to a process ID.) Tj
+0 -17 Td
+(   - & starts a job in the background; jobs, fg, and bg manage shell jobs.) Tj
+0 -17 Td
+0 -14 Td
+(3. Pipes and Redirection) Tj
+0 -17 Td
+(   - > writes output to a file; >> appends; 2> redirects standard error.) Tj
+0 -17 Td
+(   - The pipe | sends one command output to the next command input.) Tj
+0 -17 Td
+0 -14 Td
+(4. Packages and Safe Administration) Tj
+0 -17 Td
+(   - Use the distribution package manager to install and update software.) Tj
+0 -17 Td
+(   - Review package changes and avoid running untrusted commands as root.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1670
+%%EOF

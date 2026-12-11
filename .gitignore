@@ -47,6 +47,14 @@ backend/uploads/*
 !backend/uploads/DSA_Module_4_Graph_Traversal_Notes-*.pdf
 !backend/uploads/DSA_Module_5_Sorting_Searching_Notes-*.pdf
 !backend/uploads/DSA_Modules_1_to_5_Practice_Set-*.pdf
+!backend/uploads/Linux_Module_1_Foundations.pdf
+!backend/uploads/Linux_Module_2_Permissions_Processes.pdf
+!backend/uploads/Java_Module_1_Language_Basics.pdf
+!backend/uploads/Java_Module_2_OOP_Collections.pdf
+!backend/uploads/Python_Module_1_Syntax_Collections.pdf
+!backend/uploads/Python_Module_2_Functions_Files.pdf
+!backend/uploads/SEPM_Module_1_Requirements_Lifecycle.pdf
+!backend/uploads/SEPM_Module_2_Planning_Risk_Testing.pdf
 
 # Docker volumes
 postgres_data/

@@ -10,6 +10,8 @@ import {
   Bell,
   LogOut,
   Image as ImageIcon,
+  Video,
+  Globe,
   Send,
   Bookmark,
   Hash,
@@ -28,6 +30,7 @@ import {
   Database,
   Sparkles,
   Calendar,
+  MapPin,
   ChevronRight,
   ChevronDown,
   Download,
@@ -230,6 +233,7 @@ function App() {
   // Social & Posts state
   const [showCreatePost, setShowCreatePost] = useState(false)
   const [newCaption, setNewCaption] = useState('')
+  const [showPostVibes, setShowPostVibes] = useState(false)
   const [commentInputs, setCommentInputs] = useState({})
   const [activeChannel, setActiveChannel] = useState('general')
 
@@ -796,6 +800,7 @@ function App() {
       setNewCaption('')
       setNewImage(null)
       setNewImagePreview('')
+      setShowPostVibes(false)
       postPreviewReaderRef.current?.abort()
       postPreviewReaderRef.current = null
       setShowCreatePost(false)
@@ -1477,17 +1482,17 @@ function App() {
                   setFeedMode(feedMode === 'learning' ? 'social' : 'learning')
                   navigate('home')
                 }}
-                title="Switch between Learning Vault and Campus Social Feed"
+                title={`Viewing ${feedMode === 'learning' ? 'Learning & Vault' : 'Campus Moments'}. Click to switch feeds.`}
               >
                 {feedMode === 'learning' ? (
                   <>
-                    <Camera size={16} />
-                    <span>Campus Feed</span>
+                    <BookOpen size={16} />
+                    <span>Learning &amp; Vault</span>
                   </>
                 ) : (
                   <>
-                    <BookOpen size={16} />
-                    <span>My Courses</span>
+                    <Camera size={16} />
+                    <span>Campus Moments</span>
                   </>
                 )}
               </button>
@@ -1631,25 +1636,6 @@ function App() {
                     )}
                   </section>
                 )}
-
-                {/* MODE TOGGLER TABS (Academics & Notes vs Campus Social) */}
-                <div className="feed-mode-tabs">
-                  <button
-                    className={`mode-tab ${feedMode === 'learning' ? 'active' : ''}`}
-                    onClick={() => setFeedMode('learning')}
-                  >
-                    <Sparkles size={16} />
-                    <span>Learning & Vault</span>
-                  </button>
-
-                  <button
-                    className={`mode-tab ${feedMode === 'social' ? 'active' : ''}`}
-                    onClick={() => setFeedMode('social')}
-                  >
-                    <Heart size={16} />
-                    <span>Campus Moments</span>
-                  </button>
-                </div>
 
                 {/* 1. LEARNING FEED (Matching the exact mobile UI screenshot) */}
                 {feedMode === 'learning' && (
@@ -2891,64 +2877,175 @@ function App() {
       {/* ======================================================== */}
       {showCreatePost && (
         <div
-          className="modal-overlay"
+          className="modal-overlay post-composer-overlay"
           onClick={() => setShowCreatePost(false)}
         >
           <div
-            className="create-modal"
+            className="create-modal post-composer-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="post-composer-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="modal-header">
-              <h2>Create a Campus Post</h2>
+            <header className="post-composer-header">
+              <div className="post-composer-brand">
+                <div className="post-composer-brand-icon">
+                  <div className="post-composer-mascots" aria-hidden="true">
+                    <div className="white-cat">
+                      <span className="kitty-ears">♡</span>
+                      <span className="kitty-face">ᴗ ᴗ</span>
+                      <span className="kitty-nose">ᴥ</span>
+                      <span className="kitty-tail" />
+                    </div>
+                    <div className="cute-owl shadow-owl">
+                      <span className="owl-ears" />
+                      <span className="owl-eyes">
+                        <span>●</span>
+                        <span>●</span>
+                      </span>
+                      <span className="owl-beak">▼</span>
+                      <span className="owl-wing" />
+                    </div>
+                  </div>
+                </div>
+                <span className="post-composer-heading">
+                  <strong id="post-composer-title">Create a Post</strong>
+                  <small>Share what's on your mind...</small>
+                </span>
+              </div>
               <button
-                className="icon-button"
+                type="button"
+                className="post-composer-close"
+                aria-label="Close create post"
                 onClick={() => setShowCreatePost(false)}
               >
                 <X size={22} />
               </button>
-            </div>
+            </header>
 
             <form onSubmit={createPost}>
-              <div className="modal-user">
-                <img src={myAvatar} alt="" className="avatar" />
-                <strong>{displayName}</strong>
+              <div className="post-composer-main">
+                <div className={`post-composer-preview ${newImagePreview ? 'has-image' : ''}`}>
+                  {newImagePreview ? (
+                    <>
+                      <img src={newImagePreview} alt="Selected post photo preview" />
+                      <button
+                        type="button"
+                        className="post-composer-remove-photo"
+                        aria-label="Remove selected photo"
+                        onClick={() => {
+                          postPreviewReaderRef.current?.abort()
+                          postPreviewReaderRef.current = null
+                          setNewImage(null)
+                          setNewImagePreview('')
+                        }}
+                        disabled={postSubmitting}
+                      >
+                        <X size={17} />
+                      </button>
+                      <span className="post-composer-photo-badge"><ImageIcon size={15} /> Photo added</span>
+                    </>
+                  ) : (
+                    <div className="post-composer-empty-preview">
+                      <span><ImageIcon size={25} /></span>
+                      <strong>Your photo will appear here</strong>
+                      <small>Add a photo to bring your post to life</small>
+                    </div>
+                  )}
+                </div>
+
+                <div className="post-composer-editor">
+                  <div className="post-composer-caption">
+                    <textarea
+                      placeholder="What's happening on campus?"
+                      value={newCaption}
+                      onChange={(e) => setNewCaption(e.target.value)}
+                      maxLength={220}
+                      rows={5}
+                      aria-label="Post caption"
+                    />
+                    <span className="post-composer-character-count">{newCaption.length} / 220</span>
+                  </div>
+
+                  <div className="post-composer-tools" aria-label="Post attachments">
+                    <label className="post-composer-tool post-composer-tool-active">
+                      <ImageIcon size={21} />
+                      <span>Photo</span>
+                      <input
+                        type="file"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        onChange={handleImageUpload}
+                        onClick={(event) => {
+                          event.currentTarget.value = ''
+                        }}
+                        hidden
+                        disabled={postSubmitting}
+                      />
+                    </label>
+                    <button type="button" className="post-composer-tool" disabled title="Video posts are coming soon">
+                      <Video size={21} />
+                      <span>Video</span>
+                    </button>
+                    <button type="button" className="post-composer-tool" disabled title="Event posts are coming soon">
+                      <Calendar size={21} />
+                      <span>Event</span>
+                    </button>
+                    <button type="button" className="post-composer-tool" disabled title="Location tags are coming soon">
+                      <MapPin size={21} />
+                      <span>Location</span>
+                    </button>
+                  </div>
+
+                  <div className="post-composer-public">
+                    <span className="post-composer-public-icon"><Globe size={21} /></span>
+                    <span className="post-composer-public-copy">
+                      <strong>Public Post</strong>
+                      <small>Visible to everyone in College Connect</small>
+                    </span>
+                    <span className="post-composer-public-switch" role="img" aria-label="Public posting is on">
+                      <span />
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <textarea
-                placeholder="What's happening on campus?"
-                value={newCaption}
-                onChange={(e) => setNewCaption(e.target.value)}
-                rows={4}
-              />
+              {createPostError && <p className="post-composer-error" role="alert">{createPostError}</p>}
 
-              {newImagePreview && (
-                <img
-                  src={newImagePreview}
-                  alt="Upload preview"
-                  className="upload-preview"
-                />
-              )}
-
-              {createPostError && <p className="profile-avatar-error" role="alert">{createPostError}</p>}
-
-              <label className="upload-label">
-                <ImageIcon size={21} />
-                {newImage ? 'Change Photo' : 'Add Photo'}
-                <input
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                  onChange={handleImageUpload}
-                  onClick={(event) => {
-                    event.currentTarget.value = ''
-                  }}
-                  hidden
-                  disabled={postSubmitting}
-                />
-              </label>
-
-              <button type="submit" className="primary-button" disabled={postSubmitting}>
-                {postSubmitting ? 'Sharing...' : 'Share Post'}
-              </button>
+              <footer className="post-composer-footer">
+                <div className="post-composer-vibes">
+                  <button
+                    type="button"
+                    className="post-composer-vibe-toggle"
+                    aria-expanded={showPostVibes}
+                    onClick={() => setShowPostVibes((shown) => !shown)}
+                  >
+                    <Sparkles size={19} />
+                    <span>Add a vibe?</span>
+                    <ChevronDown size={16} className={showPostVibes ? 'is-open' : ''} />
+                  </button>
+                  {showPostVibes && (
+                    <div className="post-composer-vibe-menu" aria-label="Choose a vibe">
+                      {['✨', '🎉', '📚', '💡', '🌿'].map((vibe) => (
+                        <button
+                          type="button"
+                          key={vibe}
+                          aria-label={`Add ${vibe} vibe`}
+                          onClick={() => {
+                            setNewCaption((caption) => `${caption}${caption ? ' ' : ''}${vibe}`.slice(0, 220))
+                            setShowPostVibes(false)
+                          }}
+                        >
+                          {vibe}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button type="submit" className="post-composer-submit" disabled={postSubmitting}>
+                  <Send size={19} />
+                  {postSubmitting ? 'Sharing...' : 'Share Post'}
+                </button>
+              </footer>
             </form>
           </div>
         </div>

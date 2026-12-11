@@ -132,4 +132,5 @@ npm run dev
 - Signed-in users can publish events within community channels.
 - The Academic Hub provides semester attendance records, faculty-managed timetables and results, five module-based Unix System Programming quizzes, and class rankings. Faculty/admin accounts can record attendance, add timetable entries, and publish marks; students can view their own academic records and quiz rankings.
 - Apply the Academic Hub database migration with `npx prisma migrate deploy` (or `docker compose exec backend npx prisma migrate deploy`) before using the new academic features.
-- Personal AI answers academic questions using Gemini and Google Search citations when `GEMINI_API_KEY` is configured.
+- Personal AI answers academic questions using Gemini and Google Search citations when `GEMINI_API_KEY` is configured. Type `/` followed by a subject code to see matching subjects and note suggestions; submit a code to list all its notes.
+- Add the optional Linux, Java, Python, and SEPM subjects with two original PDF notes each, without resetting existing data, using `docker compose exec backend node prisma/populateDemoSubjects.js`.

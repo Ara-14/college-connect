@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1151 >>
+stream
+BT
+/F1 18 Tf
+54 748 Td
+(SEPM - Module 1) Tj
+0 -22 Td
+/F2 11 Tf
+(College Connect Study Notes | Requirements and Lifecycle) Tj
+0 -18 Td
+/F1 11 Tf
+(______________________________________________________________________) Tj
+0 -22 Td
+(1. Software Engineering) Tj
+0 -17 Td
+(   - Applies a disciplined process to build, test, deliver, and maintain software.) Tj
+0 -17 Td
+(   - Quality goals include correctness, usability, reliability, and maintainability.) Tj
+0 -17 Td
+0 -14 Td
+(2. Lifecycle Models) Tj
+0 -17 Td
+(   - Waterfall uses ordered phases; iterative models refine a solution in cycles.) Tj
+0 -17 Td
+(   - Agile plans short increments and incorporates frequent stakeholder feedback.) Tj
+0 -17 Td
+0 -14 Td
+(3. Requirements) Tj
+0 -17 Td
+(   - Functional requirements describe behavior; non-functional ones describe qualities.) Tj
+0 -17 Td
+(   - Validate requirements for clarity, consistency, testability, and traceability.) Tj
+0 -17 Td
+0 -14 Td
+(4. Design) Tj
+0 -17 Td
+(   - Decompose a system into components with clear responsibilities and interfaces.) Tj
+0 -17 Td
+(   - Low coupling and high cohesion make changes easier to manage.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1599
+%%EOF
