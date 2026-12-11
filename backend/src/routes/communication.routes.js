@@ -1996,16 +1996,24 @@ router.post('/free-to-talk/messages/:messageId/reveal-identity', async (req, res
     if (req.user.role !== 'ADMIN') {
       return res.status(403).json({ error: 'Only a system administrator may review identity records.' })
     }
-    const { reason } = req.body
+    const body = req.body && typeof req.body === 'object' ? req.body : {}
+    const { reason } = body
     if (typeof reason !== 'string' || reason.trim().length < 20 || reason.length > 2000) {
       return res.status(400).json({ error: 'A legitimate investigation reason of at least 20 characters is required.' })
     }
     const message = await prisma.message.findUnique({
       where: { id: req.params.messageId },
-      include: { conversation: { select: { freeToTalkKey: true } } },
+      include: {
+        conversation: { select: { freeToTalkKey: true } },
+        reports: {
+          where: { status: 'PENDING' },
+          select: { id: true },
+          take: 1,
+        },
+      },
     })
 
-    if (!message || message.conversation.freeToTalkKey !== 'FREE_TO_TALK') {
+    if (!message || message.conversation.freeToTalkKey !== 'FREE_TO_TALK' || !message.reports.length) {
       return res.status(404).json({ error: 'Message not found.' })
     }
     await prisma.accessAuditLog.create({
@@ -2014,7 +2022,11 @@ router.post('/free-to-talk/messages/:messageId/reveal-identity', async (req, res
         subjectId: message.senderId,
         action: 'FREE_TO_TALK_IDENTITY_REVEALED',
         reason: reason.trim(),
-        metadata: { messageId: message.id, conversationId: message.conversationId },
+        metadata: {
+          messageId: message.id,
+          conversationId: message.conversationId,
+          reportId: message.reports[0].id,
+        },
       },
     })
     const identity = await prisma.user.findUnique({
@@ -2024,6 +2036,110 @@ router.post('/free-to-talk/messages/:messageId/reveal-identity', async (req, res
     res.json({ identity })
   } catch (error) {
     next(error)
+  }
+})
+
+router.patch('/free-to-talk/messages/:messageId/edit', async (req, res, next) => {
+  try {
+    if (req.user.role !== 'ADMIN') {
+      return res.status(403).json({ error: 'Only a system administrator may edit reported Whisper messages.' })
+    }
+
+    const body = req.body && typeof req.body === 'object' ? req.body : {}
+    const { content, reason } = body
+    if (typeof reason !== 'string' || reason.trim().length < 20 || reason.length > 2000) {
+      return res.status(400).json({ error: 'A legitimate investigation reason of at least 20 characters is required.' })
+    }
+    if (typeof content !== 'string' || !content.trim()) {
+      return res.status(400).json({ error: 'Message content cannot be empty.' })
+    }
+    const normalizedContent = content.trim()
+    if (normalizedContent.length > 2000 ||
+      /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(normalizedContent)) {
+      return res.status(400).json({ error: 'Message must be plain text under 2,000 characters.' })
+    }
+    const { tags, error: tagError } = normalizeMessageTags([], normalizedContent)
+    if (tagError) return res.status(400).json({ error: tagError })
+    if (tags.some((tag) => !FREE_TO_TALK_TAGS.has(tag))) {
+      return res.status(400).json({ error: 'Free to Talk supports #doubt, #help, #academic, #feedback, and #general.' })
+    }
+
+    const updated = await prisma.$transaction(async (tx) => {
+      const message = await tx.message.findUnique({
+        where: { id: req.params.messageId },
+        select: {
+          id: true,
+          senderId: true,
+          content: true,
+          conversationId: true,
+          isDeleted: true,
+          isHidden: true,
+          conversation: { select: { freeToTalkKey: true } },
+          reports: {
+            where: { status: 'PENDING' },
+            select: { id: true },
+            take: 1,
+          },
+        },
+      })
+      if (!message || message.conversation.freeToTalkKey !== 'FREE_TO_TALK' ||
+        !message.reports.length || message.isDeleted || message.isHidden) {
+        return null
+      }
+
+      const edited = await tx.message.update({
+        where: { id: message.id },
+        data: { content: normalizedContent, tags, isEdited: true },
+        include: {
+          sender: {
+            select: {
+              id: true,
+              fullName: true,
+              username: true,
+              avatarUrl: true,
+              role: true,
+              department: true,
+            },
+          },
+          attachments: true,
+          replyTo: {
+            select: {
+              id: true,
+              content: true,
+              isHidden: true,
+              isDeleted: true,
+              sender: { select: { id: true, fullName: true } },
+            },
+          },
+        },
+      })
+      await tx.accessAuditLog.create({
+        data: {
+          actorId: req.user.id,
+          subjectId: message.senderId,
+          action: 'FREE_TO_TALK_MESSAGE_EDITED',
+          reason: reason.trim(),
+          metadata: {
+            messageId: message.id,
+            conversationId: message.conversationId,
+            reportId: message.reports[0].id,
+            previousContent: message.content,
+            updatedContent: normalizedContent,
+          },
+        },
+      })
+      return edited
+    })
+
+    if (!updated) {
+      return res.status(404).json({ error: 'A pending editable report for this Whisper message was not found.' })
+    }
+    const anonymousMessage = publicAnonymousMessage(updated, req.user.id)
+    const io = req.app.get('io')
+    if (io) io.to(updated.conversationId).emit('message_edited', anonymousMessage)
+    return res.json({ message: anonymousMessage })
+  } catch (error) {
+    return next(error)
   }
 })
 

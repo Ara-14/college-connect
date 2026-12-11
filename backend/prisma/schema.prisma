@@ -23,6 +23,7 @@ model User {
   bio             String?   @db.Text
   avatarUrl       String?
   role            String    @default("STUDENT") // STUDENT, FACULTY, ADMIN
+  isActive        Boolean   @default(true)
   isVerified      Boolean   @default(false)
   allowStudentDMs Boolean   @default(true) // Faculty can disable incoming student DMs
   status          String    @default("ONLINE") // ONLINE, AWAY, OFFLINE

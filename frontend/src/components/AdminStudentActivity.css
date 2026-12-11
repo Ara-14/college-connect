@@ -1,0 +1,285 @@
+.admin-activity {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-activity-header h2 {
+  margin: 7px 0 5px;
+  font-size: 24px;
+}
+
+.admin-activity-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.admin-activity-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-activity-tabs button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-activity-tabs button.active {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: rgba(24, 164, 91, 0.08);
+}
+
+.admin-activity-search {
+  width: min(440px, 100%);
+}
+
+.admin-post-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.admin-post-role {
+  display: grid;
+  min-width: 150px;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-post-role select {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.admin-post-list,
+.admin-progress-section {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-post-card,
+.admin-progress-profile,
+.admin-progress-section,
+.admin-whisper-notice {
+  padding: 15px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  background: var(--bg-card);
+}
+
+.admin-post-heading,
+.admin-progress-profile,
+.admin-whisper-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-post-author,
+.admin-progress-profile > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.admin-post-author strong,
+.admin-progress-profile strong {
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.admin-post-author span,
+.admin-post-author time,
+.admin-progress-profile span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.admin-post-delete {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid rgba(180, 35, 24, 0.2);
+  border-radius: 8px;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-post-caption {
+  margin: 12px 0;
+  color: var(--text-main);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-post-image {
+  display: block;
+  max-width: min(100%, 560px);
+  max-height: 380px;
+  margin: 12px auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.admin-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.admin-progress-student {
+  display: grid;
+  width: min(520px, 100%);
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-progress-student select {
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.admin-progress-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-progress-summary article {
+  display: grid;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+
+.admin-progress-summary span,
+.admin-progress-summary small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.admin-progress-summary strong {
+  font-size: 22px;
+}
+
+.admin-progress-section h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.admin-progress-records {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-progress-records article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.admin-progress-records article:first-child {
+  border-top: 0;
+}
+
+.admin-progress-records article > div {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-progress-records article strong {
+  font-size: 12px;
+}
+
+.admin-progress-records article span {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.admin-whisper-notice {
+  align-items: flex-start;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.admin-whisper-notice > svg {
+  flex: 0 0 auto;
+  color: #c47b0b;
+}
+
+.admin-whisper-notice > div {
+  flex: 1;
+}
+
+.admin-whisper-notice strong {
+  font-size: 12px;
+}
+
+.admin-whisper-notice p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.admin-whisper-notice button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .admin-progress-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-whisper-notice {
+    flex-wrap: wrap;
+  }
+
+  .admin-whisper-notice button {
+    margin-left: 30px;
+  }
+}

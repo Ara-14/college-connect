@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AlertTriangle, Shield, X } from 'lucide-react'
+import { AlertTriangle, Eye, Pencil, Shield, X } from 'lucide-react'
 import { api } from '../../services/api'
 
 export default function FreeToTalkModerationPanel({ conversation, currentUser, onClose }) {
   const [reports, setReports] = useState([])
   const [appeals, setAppeals] = useState([])
   const [forms, setForms] = useState({})
+  const [identityReasons, setIdentityReasons] = useState({})
+  const [revealedIdentities, setRevealedIdentities] = useState({})
+  const [editedMessages, setEditedMessages] = useState({})
+  const [editReasons, setEditReasons] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [savingId, setSavingId] = useState('')
@@ -59,6 +63,38 @@ export default function FreeToTalkModerationPanel({ conversation, currentUser, o
       await loadQueue()
     } catch (err) {
       setError(err.message || 'Could not record the moderation action.')
+    } finally {
+      setSavingId('')
+    }
+  }
+
+  const revealIdentity = async (report) => {
+    setSavingId(report.id)
+    setError('')
+    try {
+      const { identity } = await api.revealFreeToTalkIdentity(
+        report.message.id,
+        identityReasons[report.id] || ''
+      )
+      setRevealedIdentities((previous) => ({ ...previous, [report.id]: identity }))
+    } catch (err) {
+      setError(err.message || 'Could not reveal this message sender.')
+    } finally {
+      setSavingId('')
+    }
+  }
+
+  const editMessage = async (report) => {
+    setSavingId(report.id)
+    setError('')
+    try {
+      await api.editFreeToTalkMessage(report.message.id, {
+        content: editedMessages[report.id] ?? report.message.content,
+        reason: editReasons[report.id] || '',
+      })
+      await loadQueue()
+    } catch (err) {
+      setError(err.message || 'Could not edit this message.')
     } finally {
       setSavingId('')
     }
@@ -128,7 +164,7 @@ export default function FreeToTalkModerationPanel({ conversation, currentUser, o
         </div>
 
         <p className="cc-modal-desc">
-          Reports are anonymous to moderators. Message authors remain hidden in this queue. Handle urgent safety reports first.
+          Moderators cannot see message authors. Admin-only sender reveals and edits require an investigation reason and are audit-logged. Handle urgent safety reports first.
         </p>
         {error && <div className="cc-error-box" role="alert">{error}</div>}
 
@@ -142,14 +178,95 @@ export default function FreeToTalkModerationPanel({ conversation, currentUser, o
                 <p className="cc-empty-state-sm">No reports need review.</p>
               ) : reports.map((report) => {
                 const form = forms[report.id] || { action: 'DISMISS', reason: '', durationMinutes: 60 }
+                const editedContent = editedMessages[report.id] ?? report.message.content
+                const revealedIdentity = revealedIdentities[report.id]
                 return (
                   <article className="cc-ftt-review-card" key={report.id}>
                     {report.priority && (
                       <span className="cc-ftt-priority"><AlertTriangle size={13} /> Priority review</span>
                     )}
                     <strong>{report.category.replaceAll('_', ' ')}</strong>
-                    <p className="cc-ftt-reported-content">{report.message.content}</p>
+                    {isSystemAdmin && !report.message.isHidden && !report.message.isDeleted ? (
+                      <label>
+                        Reported message (admin edit)
+                        <textarea
+                          className="cc-input"
+                          rows={3}
+                          maxLength={2000}
+                          value={editedContent}
+                          onChange={(event) => setEditedMessages((previous) => ({
+                            ...previous,
+                            [report.id]: event.target.value,
+                          }))}
+                        />
+                      </label>
+                    ) : (
+                      <p className="cc-ftt-reported-content">{report.message.content}</p>
+                    )}
                     <p className="cc-ftt-report-reason">{report.reason}</p>
+                    {isSystemAdmin && (
+                      <div className="cc-ftt-admin-investigation">
+                        {revealedIdentity ? (
+                          <p className="cc-ftt-sender-identity" role="status">
+                            Sender: {revealedIdentity.fullName} · {revealedIdentity.email}
+                            {revealedIdentity.rollNumber ? ` · ${revealedIdentity.rollNumber}` : ''}
+                          </p>
+                        ) : (
+                          <>
+                            <label>
+                              Investigation reason to reveal sender (minimum 20 characters)
+                              <textarea
+                                className="cc-input"
+                                rows={2}
+                                maxLength={2000}
+                                value={identityReasons[report.id] || ''}
+                                onChange={(event) => setIdentityReasons((previous) => ({
+                                  ...previous,
+                                  [report.id]: event.target.value,
+                                }))}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              className="cc-btn cc-btn-secondary cc-btn-sm"
+                              disabled={savingId === report.id || (identityReasons[report.id] || '').trim().length < 20}
+                              onClick={() => revealIdentity(report)}
+                            >
+                              <Eye size={14} /> {savingId === report.id ? 'Reviewing...' : 'Reveal sender'}
+                            </button>
+                          </>
+                        )}
+                        {!report.message.isHidden && !report.message.isDeleted ? (
+                          <>
+                            <label>
+                              Reason for editing (minimum 20 characters)
+                              <textarea
+                                className="cc-input"
+                                rows={2}
+                                maxLength={2000}
+                                value={editReasons[report.id] || ''}
+                                onChange={(event) => setEditReasons((previous) => ({
+                                  ...previous,
+                                  [report.id]: event.target.value,
+                                }))}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              className="cc-btn cc-btn-secondary cc-btn-sm"
+                              disabled={savingId === report.id ||
+                                (editReasons[report.id] || '').trim().length < 20 ||
+                                editedContent.trim() === report.message.content}
+                              onClick={() => editMessage(report)}
+                            >
+                              <Pencil size={14} /> {savingId === report.id ? 'Saving...' : 'Save audited edit'}
+                            </button>
+                          </>
+                        ) : (
+                          <p className="cc-ftt-edit-notice">Hidden or deleted messages cannot be edited.</p>
+                        )}
+                      </div>
+                    )}
                     <label>
                       Action
                       <select

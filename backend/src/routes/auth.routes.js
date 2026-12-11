@@ -85,6 +85,7 @@ router.post('/register', async (req, res, next) => {
         fullName: true,
         collegeName: true,
         role: true,
+        isActive: true,
         department: true,
         semester: true,
         section: true,
@@ -107,6 +108,56 @@ router.post('/register', async (req, res, next) => {
 })
 
 // Login user
+router.post('/admin/login', async (req, res, next) => {
+  try {
+    const { login, password } = req.body || {}
+    if (typeof login !== 'string' || typeof password !== 'string' || !login.trim() || !password) {
+      return res.status(400).json({ error: 'Enter your administrator username/email and password.' })
+    }
+
+    const normalizedLogin = login.toLowerCase().trim()
+    const user = await prisma.user.findFirst({
+      where: {
+        OR: [{ email: normalizedLogin }, { username: normalizedLogin }],
+      },
+    })
+
+    if (!user || user.role !== 'ADMIN' || !user.isActive ||
+      !await bcrypt.compare(password, user.passwordHash)) {
+      return res.status(401).json({ error: 'Invalid administrator credentials.' })
+    }
+
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { status: 'ONLINE', lastSeenAt: new Date() },
+    })
+
+    const sanitizedUser = {
+      id: user.id,
+      email: user.email,
+      username: user.username,
+      fullName: user.fullName,
+      collegeName: user.collegeName,
+      role: user.role,
+      isActive: user.isActive,
+      department: user.department,
+      semester: user.semester,
+      section: user.section,
+      yearOfStudy: user.yearOfStudy,
+      rollNumber: user.rollNumber,
+      bio: user.bio,
+      avatarUrl: user.avatarUrl,
+      allowStudentDMs: user.allowStudentDMs,
+      status: 'ONLINE',
+      officeHours: user.officeHours,
+    }
+
+    return res.json({ token: generateToken(user.id), user: sanitizedUser })
+  } catch (error) {
+    next(error)
+  }
+})
+
 router.post('/login', async (req, res, next) => {
   try {
     const { login, password } = req.body
@@ -126,6 +177,14 @@ router.post('/login', async (req, res, next) => {
 
     if (!user) {
       return res.status(401).json({ error: 'Invalid credentials. User not found.' })
+    }
+
+    if (user.role === 'ADMIN') {
+      return res.status(403).json({ error: 'Use the administrator login option.' })
+    }
+
+    if (!user.isActive) {
+      return res.status(403).json({ error: 'This account has been deactivated. Contact an administrator.' })
     }
 
     const isMatch = await bcrypt.compare(password, user.passwordHash)
@@ -148,6 +207,7 @@ router.post('/login', async (req, res, next) => {
       fullName: user.fullName,
       collegeName: user.collegeName,
       role: user.role,
+      isActive: user.isActive,
       department: user.department,
       semester: user.semester,
       section: user.section,
@@ -281,6 +341,7 @@ router.get('/users', authenticate, async (req, res, next) => {
     const { role, department, semester, section, search } = req.query
 
     const where = {}
+    where.isActive = true
 
     if (role) {
       where.role = role.toUpperCase()

@@ -57,6 +57,15 @@ export const api = {
     return handleResponse(res)
   },
 
+  async adminLogin(login, password) {
+    const res = await fetch(`${API_BASE_URL}/auth/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ login, password }),
+    })
+    return handleResponse(res)
+  },
+
   async register(data) {
     const res = await fetch(`${API_BASE_URL}/auth/register`, {
       method: 'POST',
@@ -96,6 +105,54 @@ export const api = {
   async getUsers(params = {}) {
     const query = new URLSearchParams(params).toString()
     const res = await fetch(`${API_BASE_URL}/auth/users${query ? `?${query}` : ''}`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getAdminUsers(params = {}) {
+    const query = new URLSearchParams(params).toString()
+    const res = await fetch(`${API_BASE_URL}/admin/users${query ? `?${query}` : ''}`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getAdminStudentProgress(studentId) {
+    const res = await fetch(`${API_BASE_URL}/admin/students/${encodeURIComponent(studentId)}/progress`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getAdminFacultyActivity(facultyId) {
+    const res = await fetch(`${API_BASE_URL}/admin/faculty/${encodeURIComponent(facultyId)}/activity`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async createAdminUser(data) {
+    const res = await fetch(`${API_BASE_URL}/admin/users`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async updateAdminUser(userId, data) {
+    const res = await fetch(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async deleteAdminUser(userId) {
+    const res = await fetch(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
+      method: 'DELETE',
       headers: getHeaders(),
     })
     return handleResponse(res)
@@ -319,6 +376,15 @@ export const api = {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify({ reason }),
+    })
+    return handleResponse(res)
+  },
+
+  async editFreeToTalkMessage(messageId, data) {
+    const res = await fetch(`${API_BASE_URL}/communication/free-to-talk/messages/${messageId}/edit`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
     })
     return handleResponse(res)
   },
