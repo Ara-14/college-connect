@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 1105 >>
+stream
+BT
+/F1 18 Tf
+54 748 Td
+(Java Programming - Module 1) Tj
+0 -22 Td
+/F2 11 Tf
+(College Connect Study Notes | Language Basics) Tj
+0 -18 Td
+/F1 11 Tf
+(______________________________________________________________________) Tj
+0 -22 Td
+(1. Java Program Structure) Tj
+0 -17 Td
+(   - Source files use the .java extension and are compiled to bytecode.) Tj
+0 -17 Td
+(   - The JVM executes bytecode; the main entry point is public static void main.) Tj
+0 -17 Td
+0 -14 Td
+(2. Types and Expressions) Tj
+0 -17 Td
+(   - Primitive types include int, long, double, boolean, and char.) Tj
+0 -17 Td
+(   - Reference variables point to objects; use clear names and explicit types.) Tj
+0 -17 Td
+0 -14 Td
+(3. Control Flow) Tj
+0 -17 Td
+(   - if/else selects a branch; for, while, and enhanced for repeat work.) Tj
+0 -17 Td
+(   - break exits a loop; continue skips to its next iteration.) Tj
+0 -17 Td
+0 -14 Td
+(4. Classes and Objects) Tj
+0 -17 Td
+(   - A class defines fields and methods; an object is an instance of a class.) Tj
+0 -17 Td
+(   - Constructors initialize objects; this refers to the current instance.) Tj
+0 -17 Td
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1553
+%%EOF

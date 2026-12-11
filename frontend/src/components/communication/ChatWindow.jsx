@@ -513,7 +513,11 @@ export default function ChatWindow({
       if (activeTag || debouncedSearch) {
         fetchMessages()
       } else {
-        setMessages((prev) => [...prev, res.message])
+        setMessages((prev) => (
+          prev.some((message) => message.id === res.message.id)
+            ? prev
+            : [...prev, res.message]
+        ))
       }
       fetchTagCounts()
       onConversationUpdated?.()
