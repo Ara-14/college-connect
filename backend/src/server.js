@@ -7,6 +7,7 @@ import app from './app.js'
 import { config } from './config/env.js'
 import prisma from './config/prisma.js'
 import { initSocket } from './socket/index.js'
+import { ensureBootstrapAdmin } from './config/adminBootstrap.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -40,15 +41,25 @@ app.set('io', io)
 // Initialize comprehensive socket handlers
 initSocket(io)
 
-const PORT = config.port
+const startServer = async () => {
+  if (config.adminUsername && config.adminEmail && config.adminPassword) {
+    await ensureBootstrapAdmin()
+  }
 
-server.listen(PORT, () => {
-  console.log(`===============================================`)
-  console.log(`  🎓 College Connect API Server Running`)
-  console.log(`  🚀 Port:        ${PORT}`)
-  console.log(`  🌐 Environment: ${config.nodeEnv}`)
-  console.log(`  🏥 HealthCheck: http://localhost:${PORT}/api/health`)
-  console.log(`===============================================`)
+  server.listen(config.port, () => {
+    console.log(`===============================================`)
+    console.log(`  🎓 College Connect API Server Running`)
+    console.log(`  🚀 Port:        ${config.port}`)
+    console.log(`  🌐 Environment: ${config.nodeEnv}`)
+    console.log(`  🏥 HealthCheck: http://localhost:${config.port}/api/health`)
+    console.log(`===============================================`)
+  })
+}
+
+startServer().catch(async (error) => {
+  console.error('Failed to start the College Connect API:', error)
+  await prisma.$disconnect()
+  process.exitCode = 1
 })
 
 // Graceful shutdown handling

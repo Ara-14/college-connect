@@ -1,0 +1,42 @@
+.admin-faculty-activity {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-faculty-header h2 {
+  margin: 7px 0 5px;
+  font-size: 24px;
+}
+
+.admin-faculty-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.admin-faculty-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-faculty-records {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-faculty-records .admin-progress-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 900px) {
+  .admin-faculty-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-faculty-summary {
+    grid-template-columns: 1fr;
+  }
+}

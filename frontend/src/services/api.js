@@ -110,6 +110,88 @@ export const api = {
     return handleResponse(res)
   },
 
+  async getAdminUsers(params = {}) {
+    const query = new URLSearchParams(params).toString()
+    const res = await fetch(`${API_BASE_URL}/admin/users${query ? `?${query}` : ''}`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getAdminStudentProgress(studentId) {
+    const res = await fetch(`${API_BASE_URL}/admin/students/${encodeURIComponent(studentId)}/progress`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getAdminFacultyActivity(facultyId) {
+    const res = await fetch(`${API_BASE_URL}/admin/faculty/${encodeURIComponent(facultyId)}/activity`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async createAdminUser(data) {
+    const res = await fetch(`${API_BASE_URL}/admin/users`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async updateAdminUser(userId, data) {
+    const res = await fetch(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async deleteAdminUser(userId) {
+    const res = await fetch(`${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}`, {
+      method: 'DELETE',
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async getFacultyStudents(params = {}) {
+    const query = new URLSearchParams(params).toString()
+    const res = await fetch(`${API_BASE_URL}/faculty/students${query ? `?${query}` : ''}`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async createFacultyStudent(data) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async updateFacultyStudent(studentId, data) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students/${encodeURIComponent(studentId)}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async deleteFacultyStudent(studentId) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students/${encodeURIComponent(studentId)}`, {
+      method: 'DELETE',
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
   // Posts & Social Feed
   async getPosts() {
     const res = await fetch(`${API_BASE_URL}/posts`, {
@@ -328,6 +410,15 @@ export const api = {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify({ reason }),
+    })
+    return handleResponse(res)
+  },
+
+  async editFreeToTalkMessage(messageId, data) {
+    const res = await fetch(`${API_BASE_URL}/communication/free-to-talk/messages/${messageId}/edit`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
     })
     return handleResponse(res)
   },

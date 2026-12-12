@@ -526,7 +526,12 @@ function App() {
     { id: 'communities', label: 'Communities', icon: Users },
     { id: 'profile', label: 'Profile', icon: User },
     { id: 'settings', label: 'Settings', icon: Settings },
-    ...(authUser?.role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Panel', icon: ShieldCheck }] : []),
+    ...(authUser?.role === 'ADMIN'
+      ? [{ id: 'admin', label: 'Admin Panel', icon: ShieldCheck }]
+      : []),
+    ...(authUser?.role === 'FACULTY'
+      ? [{ id: 'student-management', label: 'Student Management', icon: Users }]
+      : []),
   ]
 
   const navigate = (page) => {
@@ -1048,25 +1053,26 @@ function App() {
           <h1>College Connect</h1>
           <p className="subtitle">Connect. Share. Learn. Belong.</p>
 
-          {/* Role Selector: Student vs Faculty */}
-          {!isAdminLogin && <div className="role-switch-container">
-            <button
-              type="button"
-              className={`role-tab ${userRole === 'STUDENT' ? 'active' : ''}`}
-              onClick={() => setUserRole('STUDENT')}
-            >
-              <BookOpen size={16} aria-hidden="true" />
-              <span>Student Portal</span>
-            </button>
-            <button
-              type="button"
-              className={`role-tab ${userRole === 'FACULTY' ? 'active' : ''}`}
-              onClick={() => setUserRole('FACULTY')}
-            >
-              <GraduationCap size={16} aria-hidden="true" />
-              <span>Faculty / Teacher</span>
-            </button>
-          </div>}
+          {!isAdminLogin && (
+            <div className="role-switch-container">
+              <button
+                type="button"
+                className={`role-tab ${userRole === 'STUDENT' ? 'active' : ''}`}
+                onClick={() => setUserRole('STUDENT')}
+              >
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Student Portal</span>
+              </button>
+              <button
+                type="button"
+                className={`role-tab ${userRole === 'FACULTY' ? 'active' : ''}`}
+                onClick={() => setUserRole('FACULTY')}
+              >
+                <GraduationCap size={16} aria-hidden="true" />
+                <span>Faculty / Teacher</span>
+              </button>
+            </div>
+          )}
 
           {!isRegistering && (
             <button
@@ -1080,7 +1086,7 @@ function App() {
               }}
             >
               {isAdminLogin ? <BookOpen size={16} /> : <ShieldCheck size={16} />}
-              <span>{isAdminLogin ? 'Back to student / faculty login' : 'Administrator login'}</span>
+              {isAdminLogin ? 'Back to student / faculty login' : 'Administrator login'}
             </button>
           )}
 
@@ -1235,18 +1241,20 @@ function App() {
               ? 'Already have an account? '
               : "Don't have an account? "}
 
-            {!isAdminLogin && <a
-              href="#switch"
-              onClick={(e) => {
-                e.preventDefault()
-                setIsRegistering(!isRegistering)
-                setPassword('')
-                setConfirmPassword('')
-                setAuthError('')
-              }}
-            >
-              {isRegistering ? 'Log In' : 'Register'}
-            </a>}
+            {!isAdminLogin && (
+              <a
+                href="#switch"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setIsRegistering(!isRegistering)
+                  setPassword('')
+                  setConfirmPassword('')
+                  setAuthError('')
+                }}
+              >
+                {isRegistering ? 'Log In' : 'Register'}
+              </a>
+            )}
           </p>
         </div>
 
@@ -1355,7 +1363,11 @@ function App() {
 
         {/* Role Identity Tag */}
         <div className="user-role-badge">
-          {userRole === 'FACULTY' ? (
+          {userRole === 'ADMIN' ? (
+            <span className="badge-admin">
+              <ShieldCheck size={15} /> Administrator
+            </span>
+          ) : userRole === 'FACULTY' ? (
             <span className="badge-faculty">
               <Award size={15} /> Verified Faculty
             </span>
@@ -1421,7 +1433,7 @@ function App() {
           <div className="sidebar-user-info">
             <strong>{displayName}</strong>
             <small className="sidebar-user-status">
-              {userRole === 'FACULTY' ? 'Professor' : 'Student'} ·
+              {userRole === 'ADMIN' ? 'Administrator' : userRole === 'FACULTY' ? 'Professor' : 'Student'} ·
               <span className={`account-status account-status-${(authUser?.status || 'OFFLINE').toLowerCase()}`}>
                 <span className="account-status-dot" aria-hidden="true" />
                 {(authUser?.status || 'Offline').toLowerCase()}
@@ -1476,8 +1488,8 @@ function App() {
               >
                 <RefreshCw size={13} className="text-emerald-400" />
                 <span className="role-user-name">{displayName}</span>
-                <span className={`cc-role-badge ${authUser?.role === 'FACULTY' ? 'badge-faculty' : 'badge-student'}`}>
-                  {authUser?.role === 'FACULTY' ? 'Faculty' : 'Student'}
+                <span className={`cc-role-badge ${authUser?.role === 'ADMIN' ? 'badge-admin' : authUser?.role === 'FACULTY' ? 'badge-faculty' : 'badge-student'}`}>
+                  {authUser?.role === 'ADMIN' ? 'Admin' : authUser?.role === 'FACULTY' ? 'Faculty' : 'Student'}
                 </span>
               </button>
 
@@ -1555,7 +1567,10 @@ function App() {
 
             {activePage === 'academic' && <AcademicHub currentUser={authUser} />}
             {activePage === 'admin' && authUser?.role === 'ADMIN' && (
-              <AdminDashboard currentUser={authUser} />
+              <AdminDashboard currentUser={authUser} onNavigate={navigate} />
+            )}
+            {activePage === 'student-management' && authUser?.role === 'FACULTY' && (
+              <AdminDashboard currentUser={authUser} onNavigate={navigate} />
             )}
 
             {/* ======================================================== */}

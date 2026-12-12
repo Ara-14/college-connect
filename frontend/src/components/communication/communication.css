@@ -1127,6 +1127,28 @@
   gap: 16px;
 }
 
+.cc-sample-notices {
+  margin-top: 24px;
+}
+
+.cc-sample-notices-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cc-sample-notices-heading h3,
+.cc-sample-notices-disclaimer {
+  margin: 0;
+}
+
+.cc-sample-notices-disclaimer {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
 .cc-announcement-card {
   background: #1c211d;
   border: 1px solid var(--border-subtle);
@@ -2791,6 +2813,36 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
   background: #101210;
 }
 
+.cc-ftt-admin-investigation {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #303630;
+}
+
+.cc-ftt-admin-investigation > label {
+  display: grid;
+  gap: 6px;
+  color: #c4cbc5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cc-ftt-admin-investigation .cc-input {
+  width: 100%;
+  color: #f3f5f3;
+  border-color: #3a423b;
+  background: #101210;
+}
+
+.cc-ftt-sender-identity {
+  margin: 0;
+  color: #f3f5f3;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .cc-ftt-priority {
   display: inline-flex;
   align-items: center;
@@ -2854,8 +2906,13 @@ html[data-theme='dark'] .app-layout .cc-personal-ai-form button {
 }
 
 .app-layout .communication-page .cc-ftt-review-card > p,
+.app-layout .communication-page .cc-ftt-admin-investigation > label,
 .app-layout .communication-page .cc-ftt-appeal-status p {
   color: #59675d;
+}
+
+.app-layout .communication-page .cc-ftt-sender-identity {
+  color: #293a2e;
 }
 
 .app-layout .communication-page .cc-ftt-review-card .cc-input {

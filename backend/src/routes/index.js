@@ -8,12 +8,16 @@ import postRoutes from './post.routes.js'
 import communityRoutes from './community.routes.js'
 import aiRoutes from './ai.routes.js'
 import learningRoutes from './learning.routes.js'
+import adminRoutes from './admin.routes.js'
+import facultyRoutes from './faculty.routes.js'
 
 const apiRouter = Router()
 
 // API Sub-routers
 apiRouter.use('/health', healthRoutes)
 apiRouter.use('/auth', authRoutes)
+apiRouter.use('/admin', adminRoutes)
+apiRouter.use('/faculty', facultyRoutes)
 apiRouter.use('/communication', communicationRoutes)
 apiRouter.use('/notifications', notificationRoutes)
 apiRouter.use('/academic', academicRoutes)

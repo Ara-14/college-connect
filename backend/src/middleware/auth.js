@@ -20,6 +20,7 @@ export const authenticate = async (req, res, next) => {
         username: true,
         fullName: true,
         role: true,
+        isActive: true,
         department: true,
         semester: true,
         section: true,
@@ -37,6 +38,9 @@ export const authenticate = async (req, res, next) => {
 
     if (!user) {
       return res.status(401).json({ error: 'User no longer exists.' })
+    }
+    if (!user.isActive) {
+      return res.status(403).json({ error: 'This account has been deactivated. Contact an administrator.' })
     }
 
     req.user = user
