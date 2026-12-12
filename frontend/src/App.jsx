@@ -525,6 +525,9 @@ function App() {
     ...(authUser?.role === 'ADMIN'
       ? [{ id: 'admin', label: 'Admin Panel', icon: ShieldCheck }]
       : []),
+    ...(authUser?.role === 'FACULTY'
+      ? [{ id: 'student-management', label: 'Student Management', icon: Users }]
+      : []),
   ]
 
   const navigate = (page) => {
@@ -1559,6 +1562,9 @@ function App() {
 
             {activePage === 'academic' && <AcademicHub currentUser={authUser} />}
             {activePage === 'admin' && authUser?.role === 'ADMIN' && (
+              <AdminDashboard currentUser={authUser} onNavigate={navigate} />
+            )}
+            {activePage === 'student-management' && authUser?.role === 'FACULTY' && (
               <AdminDashboard currentUser={authUser} onNavigate={navigate} />
             )}
 

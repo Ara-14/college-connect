@@ -33,6 +33,7 @@ const emptyForm = {
 }
 
 function AdminDashboard({ currentUser, onNavigate }) {
+  const facultyMode = currentUser.role === 'FACULTY'
   const [role, setRole] = useState('STUDENT')
   const [view, setView] = useState('accounts')
   const [search, setSearch] = useState('')
@@ -52,7 +53,9 @@ function AdminDashboard({ currentUser, onNavigate }) {
     const timer = window.setTimeout(() => {
       setLoading(true)
       setError('')
-      api.getAdminUsers({ role, search: search.trim() })
+      (facultyMode
+        ? api.getFacultyStudents({ search: search.trim() })
+        : api.getAdminUsers({ role, search: search.trim() }))
         .then(({ users: results }) => {
           if (active) setUsers(results)
         })
@@ -68,12 +71,18 @@ function AdminDashboard({ currentUser, onNavigate }) {
       active = false
       window.clearTimeout(timer)
     }
-  }, [role, search, refreshKey])
+  }, [facultyMode, role, search, refreshKey])
 
   const openCreate = (selectedRole = role) => {
     setEditingUser(null)
     setFormOpen(true)
-    setForm({ ...emptyForm, role: selectedRole })
+    setForm({
+      ...emptyForm,
+      role: facultyMode ? 'STUDENT' : selectedRole,
+      collegeName: facultyMode ? currentUser.collegeName || '' : '',
+      department: facultyMode ? currentUser.department || '' : '',
+      section: facultyMode ? currentUser.section || '' : '',
+    })
     setFormError('')
     setNotice('')
   }
@@ -118,10 +127,21 @@ function AdminDashboard({ currentUser, onNavigate }) {
       if (editingUser) {
         const changes = { ...form }
         if (!changes.password) delete changes.password
-        await api.updateAdminUser(editingUser.id, changes)
+        if (facultyMode) {
+          for (const field of ['role', 'collegeName', 'department', 'section', 'officeHours']) {
+            delete changes[field]
+          }
+          await api.updateFacultyStudent(editingUser.id, changes)
+        } else {
+          await api.updateAdminUser(editingUser.id, changes)
+        }
         setNotice(`${form.role === 'FACULTY' ? 'Faculty' : 'Student'} account updated.`)
       } else {
-        await api.createAdminUser(form)
+        if (facultyMode) {
+          await api.createFacultyStudent({ ...form, role: 'STUDENT' })
+        } else {
+          await api.createAdminUser(form)
+        }
         setNotice(`${form.role === 'FACULTY' ? 'Faculty' : 'Student'} account created.`)
       }
       closeForm()
@@ -137,7 +157,11 @@ function AdminDashboard({ currentUser, onNavigate }) {
     setError('')
     setNotice('')
     try {
-      await api.updateAdminUser(user.id, { isActive: !user.isActive })
+      if (facultyMode) {
+        await api.updateFacultyStudent(user.id, { isActive: !user.isActive })
+      } else {
+        await api.updateAdminUser(user.id, { isActive: !user.isActive })
+      }
       setNotice(`${user.fullName}'s account ${user.isActive ? 'deactivated' : 'reactivated'}.`)
       setRefreshKey((key) => key + 1)
     } catch (actionError) {
@@ -154,7 +178,11 @@ function AdminDashboard({ currentUser, onNavigate }) {
     setError('')
     setNotice('')
     try {
-      await api.deleteAdminUser(user.id)
+      if (facultyMode) {
+        await api.deleteFacultyStudent(user.id)
+      } else {
+        await api.deleteAdminUser(user.id)
+      }
       setNotice(`${user.fullName}'s account was permanently deleted.`)
       setRefreshKey((key) => key + 1)
     } catch (deleteError) {
@@ -170,18 +198,25 @@ function AdminDashboard({ currentUser, onNavigate }) {
     <section className="admin-dashboard" aria-labelledby="admin-dashboard-title">
       <header className="admin-dashboard-header">
         <div>
-          <div className="admin-eyebrow"><ShieldCheck size={16} /> ADMINISTRATION</div>
-          <h1 id="admin-dashboard-title">Admin Panel</h1>
-          <p>Manage student and faculty accounts, roles, and access.</p>
+          <div className="admin-eyebrow">
+            {facultyMode ? <GraduationCap size={16} /> : <ShieldCheck size={16} />}
+            {facultyMode ? 'FACULTY TOOLS' : 'ADMINISTRATION'}
+          </div>
+          <h1 id="admin-dashboard-title">{facultyMode ? 'Student Management' : 'Admin Panel'}</h1>
+          <p>
+            {facultyMode
+              ? 'Manage student accounts in your college, department, and section.'
+              : 'Manage student and faculty accounts, roles, and access.'}
+          </p>
         </div>
         {view === 'accounts' && (
-          <button className="admin-primary-button" type="button" onClick={() => openCreate()}>
-            <Plus size={17} /> Add account
+          <button className="admin-primary-button" type="button" onClick={() => openCreate('STUDENT')}>
+            <Plus size={17} /> {facultyMode ? 'Add student' : 'Add account'}
           </button>
         )}
       </header>
 
-      <nav className="admin-dashboard-tabs" aria-label="Admin panel sections">
+      {!facultyMode && <nav className="admin-dashboard-tabs" aria-label="Admin panel sections">
         <button
           type="button"
           className={view === 'accounts' ? 'active' : ''}
@@ -212,7 +247,7 @@ function AdminDashboard({ currentUser, onNavigate }) {
         >
           <GraduationCap size={16} /> Faculty activity
         </button>
-      </nav>
+      </nav>}
 
       {view === 'activity' ? (
         <AdminStudentActivity onOpenWhisperModeration={() => onNavigate('messages')} />
@@ -220,31 +255,31 @@ function AdminDashboard({ currentUser, onNavigate }) {
         <AdminFacultyActivity />
       ) : (
         <>
-      <div className="admin-summary-grid">
+      <div className={`admin-summary-grid ${facultyMode ? 'faculty-mode' : ''}`}>
         <article className="admin-summary-card">
           <Users size={20} />
-          <span>Total shown</span>
+          <span>{facultyMode ? 'Students shown' : 'Total shown'}</span>
           <strong>{loading ? '—' : users.length}</strong>
         </article>
-        <article className="admin-summary-card">
+        {!facultyMode && <article className="admin-summary-card">
           <GraduationCap size={20} />
           <span>Faculty shown</span>
           <strong>{loading ? '—' : facultyCount}</strong>
-        </article>
+        </article>}
         <article className="admin-summary-card">
-          <Users size={20} />
-          <span>Students shown</span>
-          <strong>{loading ? '—' : studentCount}</strong>
+          <UserCheck size={20} />
+          <span>Active students</span>
+          <strong>{loading ? '—' : facultyMode ? users.filter((user) => user.isActive).length : studentCount}</strong>
         </article>
         <article className="admin-summary-card">
           <UserRoundX size={20} />
-          <span>Inactive shown</span>
+          <span>{facultyMode ? 'Deactivated students' : 'Inactive shown'}</span>
           <strong>{loading ? '—' : inactiveCount}</strong>
         </article>
       </div>
 
       <div className="admin-user-toolbar">
-        <div className="admin-role-tabs" role="tablist" aria-label="Account type">
+        {!facultyMode && <div className="admin-role-tabs" role="tablist" aria-label="Account type">
           <button
             type="button"
             role="tab"
@@ -263,7 +298,7 @@ function AdminDashboard({ currentUser, onNavigate }) {
           >
             Faculty
           </button>
-        </div>
+        </div>}
         <label className="admin-search">
           <Search size={17} aria-hidden="true" />
           <input
@@ -356,14 +391,7 @@ function AdminDashboard({ currentUser, onNavigate }) {
                   <input name="username" value={form.username} onChange={updateForm} required minLength={3} maxLength={30} pattern="[A-Za-z0-9._-]+" />
                 </label>
               </div>
-              <div className="admin-form-row">
-                <label>
-                  Account type
-                  <select name="role" value={form.role} onChange={updateForm}>
-                    <option value="STUDENT">Student</option>
-                    <option value="FACULTY">Faculty</option>
-                  </select>
-                </label>
+              {facultyMode && (
                 <label>
                   {editingUser ? 'Reset password (optional)' : 'Initial password'}
                   <input
@@ -376,18 +404,41 @@ function AdminDashboard({ currentUser, onNavigate }) {
                     autoComplete="new-password"
                   />
                 </label>
-              </div>
+              )}
+              {!facultyMode && (
+                <div className="admin-form-row">
+                  <label>
+                    Account type
+                    <select name="role" value={form.role} onChange={updateForm}>
+                      <option value="STUDENT">Student</option>
+                      <option value="FACULTY">Faculty</option>
+                    </select>
+                  </label>
+                  <label>
+                    {editingUser ? 'Reset password (optional)' : 'Initial password'}
+                    <input
+                      name="password"
+                      type="password"
+                      value={form.password}
+                      onChange={updateForm}
+                      required={!editingUser}
+                      minLength={8}
+                      autoComplete="new-password"
+                    />
+                  </label>
+                </div>
+              )}
               <label>
                 College
-                <input name="collegeName" value={form.collegeName} onChange={updateForm} />
+                <input name="collegeName" value={form.collegeName} onChange={updateForm} readOnly={facultyMode} />
               </label>
               <div className="admin-form-row">
                 <label>
                   Department
-                  <input name="department" value={form.department} onChange={updateForm} />
+                  <input name="department" value={form.department} onChange={updateForm} readOnly={facultyMode} />
                 </label>
                 <label>
-                  {form.role === 'FACULTY' ? 'Employee ID' : 'Roll number'}
+                  Roll number
                   <input name="rollNumber" value={form.rollNumber} onChange={updateForm} />
                 </label>
               </div>
@@ -398,7 +449,7 @@ function AdminDashboard({ currentUser, onNavigate }) {
                 </label>
                 <label>
                   Section
-                  <input name="section" value={form.section} onChange={updateForm} />
+                  <input name="section" value={form.section} onChange={updateForm} readOnly={facultyMode} />
                 </label>
               </div>
               <div className="admin-form-row">
@@ -406,7 +457,7 @@ function AdminDashboard({ currentUser, onNavigate }) {
                   Year of study
                   <input name="yearOfStudy" value={form.yearOfStudy} onChange={updateForm} />
                 </label>
-                {form.role === 'FACULTY' && (
+                {!facultyMode && form.role === 'FACULTY' && (
                   <label>
                     Office hours
                     <input name="officeHours" value={form.officeHours} onChange={updateForm} />
@@ -425,7 +476,9 @@ function AdminDashboard({ currentUser, onNavigate }) {
       )}
         </>
       )}
-      <p className="admin-dashboard-footer">Signed in as {currentUser.fullName}. Admin actions are enforced by the server.</p>
+      <p className="admin-dashboard-footer">
+        Signed in as {currentUser.fullName}. {facultyMode ? 'Faculty access is limited to your assigned student cohort.' : 'Admin actions are enforced by the server.'}
+      </p>
     </section>
   )
 }

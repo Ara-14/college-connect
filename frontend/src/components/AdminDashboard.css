@@ -106,6 +106,10 @@
   margin-bottom: 24px;
 }
 
+.admin-summary-grid.faculty-mode {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .admin-summary-card {
   display: grid;
   grid-template-columns: 32px 1fr;
@@ -421,6 +425,10 @@
   }
 
   .admin-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-summary-grid.faculty-mode {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

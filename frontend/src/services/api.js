@@ -158,6 +158,40 @@ export const api = {
     return handleResponse(res)
   },
 
+  async getFacultyStudents(params = {}) {
+    const query = new URLSearchParams(params).toString()
+    const res = await fetch(`${API_BASE_URL}/faculty/students${query ? `?${query}` : ''}`, {
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
+  async createFacultyStudent(data) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async updateFacultyStudent(studentId, data) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students/${encodeURIComponent(studentId)}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data),
+    })
+    return handleResponse(res)
+  },
+
+  async deleteFacultyStudent(studentId) {
+    const res = await fetch(`${API_BASE_URL}/faculty/students/${encodeURIComponent(studentId)}`, {
+      method: 'DELETE',
+      headers: getHeaders(),
+    })
+    return handleResponse(res)
+  },
+
   // Posts & Social Feed
   async getPosts() {
     const res = await fetch(`${API_BASE_URL}/posts`, {
