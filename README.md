@@ -132,16 +132,19 @@ npm run dev
 - Signed-in users can publish events within community channels.
 - The Academic Hub provides semester attendance records, faculty-managed timetables and results, five module-based Unix System Programming quizzes, and class rankings. Faculty/admin accounts can record attendance, add timetable entries, and publish marks; students can view their own academic records and quiz rankings.
 - Apply the Academic Hub database migration with `npx prisma migrate deploy` (or `docker compose exec backend npx prisma migrate deploy`) before using the new academic features.
-- Personal AI answers academic questions using Gemini and Google Search citations when `GEMINI_API_KEY` is configured.
+<<<<<<< HEAD
+- Personal AI answers academic questions using Gemini and Google Search citations when "GEMINI_API_KEY" is configured.
 
-### Administrator account management
+Administrator account management
 
-The Admin Panel is available from the sidebar after signing in with an administrator account. In development, the backend creates a demo admin on first startup when no matching account exists: username `admin`, password `admin123`. Override `ADMIN_USERNAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the root `.env` before deployment; never use the demo password in production.
+The Admin Panel is available from the sidebar after signing in with an administrator account. In development, the backend creates a demo admin on first startup when no matching account exists: username "admin", password "admin123". Override "ADMIN_USERNAME", "ADMIN_EMAIL", and "ADMIN_PASSWORD" in the root ".env" before deployment; never use the demo password in production.
 
 Apply the admin account-management migration before using the panel:
 
-```powershell
 docker compose exec backend npx prisma migrate deploy
-```
 
 Admins can create, edit, deactivate/reactivate, reset passwords for, and delete student/faculty accounts. The activity view filters public posts by student or faculty, shows student attendance, results, and quiz attempts, and shows faculty teaching activity including uploaded resources, attendance sessions, timetable entries, and published-result counts. Deactivation blocks sign-in while preserving the account's historical records. Whisper messages are not listed in the activity view. In Communication Hub > Whisper > Review anonymous reports, only system admins can reveal a sender or edit a pending reported message. Each action requires an investigation reason of at least 20 characters and is audit-logged; moderators cannot see sender identities.
+
+- Type "/" followed by a subject code to see matching subjects and note suggestions; submit a code to list all its notes.
+- Add the optional Linux, Java, Python, and SEPM subjects with two original PDF notes each, without resetting existing data, using "docker compose exec backend node prisma/populateDemoSubjects.js".
+>>>>>>> origin/main

@@ -73,7 +73,7 @@ function buildPdfBuffer({ title, subtitle, lines }) {
   return Buffer.from(pdf, 'utf8')
 }
 
-export const SAMPLE_SUBJECTS = [
+const BASE_SAMPLE_SUBJECTS = [
   {
     code: '21CS51',
     name: 'Unix System Programming',
@@ -254,6 +254,253 @@ export const SAMPLE_SUBJECTS = [
   },
 ]
 
+export const ADDITIONAL_SUBJECTS = [
+  {
+    code: 'LINUX',
+    name: 'Linux Fundamentals',
+    department: 'Computer Science & Engineering',
+    semester: '5th Sem',
+    resources: [
+      {
+        filename: 'Linux_Module_1_Foundations.pdf',
+        title: 'Module 1: Linux Foundations and Filesystem',
+        description: 'Original study notes on Linux architecture, distributions, paths, files, and essential shell commands.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Linux Fundamentals - Module 1',
+        pdfSubtitle: 'College Connect Study Notes | Linux Foundations',
+        pdfLines: [
+          '1. Linux System Layers',
+          '   - Hardware, kernel, system libraries, shell, utilities, and applications.',
+          '   - The kernel manages processes, memory, devices, and filesystems.',
+          '',
+          '2. Distributions and the Shell',
+          '   - A distribution combines the Linux kernel with package tools and utilities.',
+          '   - Bash and other shells interpret commands and connect programs.',
+          '',
+          '3. Filesystem and Navigation',
+          '   - The filesystem starts at /; common directories include /home, /etc, and /var.',
+          '   - pwd shows the current path; cd changes directory; ls lists entries.',
+          '',
+          '4. Everyday File Tools',
+          '   - mkdir, cp, mv, rm, cat, less, head, and tail help manage and inspect files.',
+          '   - Use quoting for paths with spaces and check a command before removing files.',
+        ],
+      },
+      {
+        filename: 'Linux_Module_2_Permissions_Processes.pdf',
+        title: 'Module 2: Permissions, Processes and Shell Tools',
+        description: 'Original notes covering file permissions, users and groups, processes, pipes, and package management.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Linux Fundamentals - Module 2',
+        pdfSubtitle: 'College Connect Study Notes | Permissions and Processes',
+        pdfLines: [
+          '1. Ownership and Permissions',
+          '   - Permissions apply to owner, group, and other users.',
+          '   - chmod 640 file grants owner read/write, group read, and no access to others.',
+          '   - chown changes ownership; sudo runs a permitted command with elevated rights.',
+          '',
+          '2. Processes and Jobs',
+          '   - ps and top inspect processes; kill sends a signal to a process ID.',
+          '   - & starts a job in the background; jobs, fg, and bg manage shell jobs.',
+          '',
+          '3. Pipes and Redirection',
+          '   - > writes output to a file; >> appends; 2> redirects standard error.',
+          '   - The pipe | sends one command output to the next command input.',
+          '',
+          '4. Packages and Safe Administration',
+          '   - Use the distribution package manager to install and update software.',
+          '   - Review package changes and avoid running untrusted commands as root.',
+        ],
+      },
+    ],
+  },
+  {
+    code: 'JAVA',
+    name: 'Java Programming',
+    department: 'Computer Science & Engineering',
+    semester: '5th Sem',
+    resources: [
+      {
+        filename: 'Java_Module_1_Language_Basics.pdf',
+        title: 'Module 1: Java Language Basics and Classes',
+        description: 'Original notes on Java program structure, types, control flow, classes, objects, and methods.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Java Programming - Module 1',
+        pdfSubtitle: 'College Connect Study Notes | Language Basics',
+        pdfLines: [
+          '1. Java Program Structure',
+          '   - Source files use the .java extension and are compiled to bytecode.',
+          '   - The JVM executes bytecode; the main entry point is public static void main.',
+          '',
+          '2. Types and Expressions',
+          '   - Primitive types include int, long, double, boolean, and char.',
+          '   - Reference variables point to objects; use clear names and explicit types.',
+          '',
+          '3. Control Flow',
+          '   - if/else selects a branch; for, while, and enhanced for repeat work.',
+          '   - break exits a loop; continue skips to its next iteration.',
+          '',
+          '4. Classes and Objects',
+          '   - A class defines fields and methods; an object is an instance of a class.',
+          '   - Constructors initialize objects; this refers to the current instance.',
+        ],
+      },
+      {
+        filename: 'Java_Module_2_OOP_Collections.pdf',
+        title: 'Module 2: OOP, Collections and Exceptions',
+        description: 'Original study notes on inheritance, interfaces, collections, generics, and exception handling.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Java Programming - Module 2',
+        pdfSubtitle: 'College Connect Study Notes | OOP and Collections',
+        pdfLines: [
+          '1. Object-Oriented Design',
+          '   - Encapsulation protects state behind methods and access modifiers.',
+          '   - Inheritance specializes a class; composition connects collaborating objects.',
+          '   - Interfaces describe behavior that different classes can implement.',
+          '',
+          '2. Collections and Generics',
+          '   - List preserves order; Set stores unique elements; Map associates keys and values.',
+          '   - Generics provide compile-time type safety, such as List<String>.',
+          '',
+          '3. Exceptions',
+          '   - Handle expected failures with try/catch and release resources with try-with-resources.',
+          '   - Use checked exceptions for recoverable conditions and avoid empty catch blocks.',
+          '',
+          '4. Good Practice',
+          '   - Prefer small methods, meaningful names, and immutable values where appropriate.',
+          '   - Test normal cases, boundary cases, and invalid input.',
+        ],
+      },
+    ],
+  },
+  {
+    code: 'PYTHON',
+    name: 'Python Programming',
+    department: 'Computer Science & Engineering',
+    semester: '5th Sem',
+    resources: [
+      {
+        filename: 'Python_Module_1_Syntax_Collections.pdf',
+        title: 'Module 1: Python Syntax, Types and Collections',
+        description: 'Original notes on Python syntax, core data types, collections, conditions, and loops.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Python Programming - Module 1',
+        pdfSubtitle: 'College Connect Study Notes | Syntax and Collections',
+        pdfLines: [
+          '1. Python Basics',
+          '   - Python uses indentation to define blocks; keep indentation consistent.',
+          '   - Assignments bind names to values; use type() to inspect a value type.',
+          '',
+          '2. Core Collections',
+          '   - Lists are ordered and mutable; tuples are ordered and immutable.',
+          '   - Dictionaries map keys to values; sets contain unique elements.',
+          '',
+          '3. Conditions and Loops',
+          '   - if/elif/else selects a branch; for iterates over an iterable.',
+          '   - range(stop) produces integer values from zero up to, but not including, stop.',
+          '',
+          '4. Working with Data',
+          '   - Use enumerate() for an index and value; use zip() to combine iterables.',
+          '   - Prefer clear comprehensions for simple transforms, not complex side effects.',
+        ],
+      },
+      {
+        filename: 'Python_Module_2_Functions_Files.pdf',
+        title: 'Module 2: Functions, Files and Error Handling',
+        description: 'Original notes on functions, modules, file handling, exceptions, and introductory classes.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'Python Programming - Module 2',
+        pdfSubtitle: 'College Connect Study Notes | Functions and Files',
+        pdfLines: [
+          '1. Functions',
+          '   - def defines a function; return sends a result to its caller.',
+          '   - Use default and keyword arguments to make calls clear.',
+          '',
+          '2. Modules',
+          '   - import reuses code from modules; protect script entry points with __main__.',
+          '   - Keep related functions together and avoid relying on mutable global state.',
+          '',
+          '3. Files and Exceptions',
+          '   - with open(path, encoding="utf-8") closes a file reliably.',
+          '   - Catch specific exceptions and provide helpful recovery or error messages.',
+          '',
+          '4. Introductory Classes',
+          '   - A class groups data and behavior; __init__ initializes each instance.',
+          '   - Use small, focused classes and test their public behavior.',
+        ],
+      },
+    ],
+  },
+  {
+    code: 'SEPM',
+    name: 'Software Engineering and Project Management',
+    department: 'Computer Science & Engineering',
+    semester: '5th Sem',
+    resources: [
+      {
+        filename: 'SEPM_Module_1_Requirements_Lifecycle.pdf',
+        title: 'Module 1: Requirements and Software Lifecycle',
+        description: 'Original notes on software lifecycle models, requirements gathering, and software design.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'SEPM - Module 1',
+        pdfSubtitle: 'College Connect Study Notes | Requirements and Lifecycle',
+        pdfLines: [
+          '1. Software Engineering',
+          '   - Applies a disciplined process to build, test, deliver, and maintain software.',
+          '   - Quality goals include correctness, usability, reliability, and maintainability.',
+          '',
+          '2. Lifecycle Models',
+          '   - Waterfall uses ordered phases; iterative models refine a solution in cycles.',
+          '   - Agile plans short increments and incorporates frequent stakeholder feedback.',
+          '',
+          '3. Requirements',
+          '   - Functional requirements describe behavior; non-functional ones describe qualities.',
+          '   - Validate requirements for clarity, consistency, testability, and traceability.',
+          '',
+          '4. Design',
+          '   - Decompose a system into components with clear responsibilities and interfaces.',
+          '   - Low coupling and high cohesion make changes easier to manage.',
+        ],
+      },
+      {
+        filename: 'SEPM_Module_2_Planning_Risk_Testing.pdf',
+        title: 'Module 2: Planning, Risk and Software Quality',
+        description: 'Original study notes on project planning, estimation, risk management, testing, and maintenance.',
+        category: 'NOTES',
+        uploaderEmail: 'ramesh@vtu.edu',
+        pdfTitle: 'SEPM - Module 2',
+        pdfSubtitle: 'College Connect Study Notes | Planning and Quality',
+        pdfLines: [
+          '1. Project Planning',
+          '   - Break work into tasks, estimate effort, assign owners, and track milestones.',
+          '   - Estimates are assumptions; record uncertainty and revisit them as evidence changes.',
+          '',
+          '2. Risk Management',
+          '   - Identify risks, estimate likelihood and impact, and prepare responses.',
+          '   - Review risks regularly; mitigation reduces probability or consequence.',
+          '',
+          '3. Software Testing',
+          '   - Unit tests check small components; integration tests check their interactions.',
+          '   - System and acceptance tests validate behavior against user requirements.',
+          '',
+          '4. Quality and Maintenance',
+          '   - Reviews, automated tests, and continuous integration help find defects early.',
+          '   - Maintenance may fix defects, adapt software, or improve its design.',
+        ],
+      },
+    ],
+  },
+]
+
+export const SAMPLE_SUBJECTS = [...BASE_SAMPLE_SUBJECTS, ...ADDITIONAL_SUBJECTS]
+
 export const SAMPLE_TIMETABLE = [
   // 5th Sem - Computer Science & Engineering (Visible to Aarav, Priya, Rahul, Prof. Ramesh, Dr. Ananya)
   { department: 'Computer Science & Engineering', semester: '5th Sem', section: null, dayOfWeek: 1, startTime: '09:00', endTime: '10:00', subject: 'Unix System Programming (21CS51)', room: 'Room 302' },
@@ -280,14 +527,14 @@ export const SAMPLE_TIMETABLE = [
   { department: 'Information Science', semester: '3rd Sem', section: null, dayOfWeek: 5, startTime: '14:00', endTime: '16:00', subject: 'DSA Programming Lab', room: 'ISE Lab 1' },
 ]
 
-export function ensureSamplePdfFiles() {
+export function ensureSamplePdfFiles(subjects = SAMPLE_SUBJECTS) {
   const uploadsDir = path.join(__dirname, '..', config.uploadDir)
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true })
   }
 
   const fileSizes = new Map()
-  for (const subject of SAMPLE_SUBJECTS) {
+  for (const subject of subjects) {
     for (const resource of subject.resources) {
       const targetPath = path.join(uploadsDir, resource.filename)
       const buffer = buildPdfBuffer({
@@ -303,10 +550,15 @@ export function ensureSamplePdfFiles() {
   return fileSizes
 }
 
-export async function upsertDemoAcademicContent(prisma, facultyByEmail, defaultFacultyId) {
-  const fileSizes = ensureSamplePdfFiles()
+export async function upsertDemoAcademicContent(
+  prisma,
+  facultyByEmail,
+  defaultFacultyId,
+  { subjects = SAMPLE_SUBJECTS, includeTimetable = true } = {}
+) {
+  const fileSizes = ensureSamplePdfFiles(subjects)
 
-  for (const subjectData of SAMPLE_SUBJECTS) {
+  for (const subjectData of subjects) {
     const subject = await prisma.subject.upsert({
       where: { code: subjectData.code },
       update: {
@@ -345,6 +597,8 @@ export async function upsertDemoAcademicContent(prisma, facultyByEmail, defaultF
       }
     }
   }
+
+  if (!includeTimetable) return
 
   for (const entry of SAMPLE_TIMETABLE) {
     const existingEntry = await prisma.academicTimetableEntry.findFirst({
