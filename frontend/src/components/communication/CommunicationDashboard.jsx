@@ -427,7 +427,6 @@ export default function CommunicationDashboard({
 
         {activeTab === 'ANNOUNCEMENTS' && (
           <AnnouncementsBoard
-            currentUser={currentUser}
             onOpenAnnouncementChat={handleStartConversationFromDirectory}
           />
         )}

@@ -1127,6 +1127,28 @@
   gap: 16px;
 }
 
+.cc-sample-notices {
+  margin-top: 24px;
+}
+
+.cc-sample-notices-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cc-sample-notices-heading h3,
+.cc-sample-notices-disclaimer {
+  margin: 0;
+}
+
+.cc-sample-notices-disclaimer {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
 .cc-announcement-card {
   background: #1c211d;
   border: 1px solid var(--border-subtle);

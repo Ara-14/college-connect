@@ -1,11 +1,49 @@
 import { useState, useEffect } from 'react'
-import { Bell, Pin, FileText, Calendar, Send, ShieldAlert, ArrowRight, User } from 'lucide-react'
+import { Bell, Pin, FileText, ShieldAlert, ArrowRight, User } from 'lucide-react'
 import { api, getFullMediaUrl } from '../../services/api'
 
-export default function AnnouncementsBoard({ currentUser, onOpenAnnouncementChat }) {
+const sampleNotices = [
+  {
+    id: 'cie-3-examinations',
+    title: '3rd CIE examinations begin on 21 December',
+    date: '21 Dec 2026',
+    content: 'The 3rd Continuous Internal Evaluation (CIE) examinations are scheduled to begin on 21 December. Check with your department for the subject-wise timetable.',
+  },
+  {
+    id: 'cie-timetable',
+    title: '3rd CIE timetable update',
+    date: '14 Dec 2026',
+    content: 'The sample 3rd CIE timetable will be available from your department office. Please confirm exam rooms and timings with your faculty.',
+  },
+  {
+    id: 'project-reviews',
+    title: 'Semester project reviews',
+    date: '16 Dec 2026',
+    content: 'Semester project demonstrations are planned for 16 December. Bring your project report and have your presentation ready.',
+  },
+  {
+    id: 'library-returns',
+    title: 'Library book return reminder',
+    date: '19 Dec 2026',
+    content: 'Please return or renew borrowed library books by 19 December to avoid overdue charges.',
+  },
+  {
+    id: 'placement-workshop',
+    title: 'Placement preparation workshop',
+    date: '17 Dec 2026',
+    content: 'A sample resume and interview preparation workshop is scheduled in the seminar hall. Contact your placement coordinator for details.',
+  },
+  {
+    id: 'campus-fest',
+    title: 'Campus fest registration deadline',
+    date: '20 Dec 2026',
+    content: 'Student registrations for the campus fest close on 20 December. Sign up through your student club.',
+  },
+]
+
+export default function AnnouncementsBoard({ onOpenAnnouncementChat }) {
   const [announcements, setAnnouncements] = useState([])
   const [loading, setLoading] = useState(true)
-  const isFaculty = currentUser.role === 'FACULTY' || currentUser.role === 'ADMIN'
 
   const fetchAnnouncements = async () => {
     try {
@@ -122,6 +160,39 @@ export default function AnnouncementsBoard({ currentUser, onOpenAnnouncementChat
             )
           })}
         </div>
+      )}
+
+      {!loading && (
+        <section className="cc-sample-notices" aria-labelledby="sample-notices-title">
+          <div className="cc-sample-notices-heading">
+            <h3 id="sample-notices-title">Sample notices</h3>
+            <span className="cc-mini-tag">DEMO DATA</span>
+          </div>
+          <p className="cc-sample-notices-disclaimer">
+            These fictional notices are for demonstration only. Confirm all schedules with your department.
+          </p>
+          <div className="cc-announcements-list">
+            {sampleNotices.map((notice) => (
+              <article className="cc-announcement-card" key={notice.id}>
+                <div className="cc-announcement-card-header">
+                  <div className="cc-ann-title-wrap">
+                    <div className="cc-ann-icon-box">
+                      <Bell size={19} />
+                    </div>
+                    <div>
+                      <h3>{notice.title}</h3>
+                      <div className="cc-ann-meta-tags">
+                        <span className="cc-mini-tag">Sample</span>
+                        <span className="cc-mini-tag">{notice.date}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p className="cc-ann-text">{notice.content}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   )
