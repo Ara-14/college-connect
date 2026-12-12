@@ -166,6 +166,85 @@ router.post('/login', async (req, res, next) => {
   }
 })
 
+// Administrator login
+router.post('/admin/login', async (req, res, next) => {
+  try {
+    const { login, password } = req.body
+
+    if (!login || !password) {
+      return res.status(400).json({ error: 'Please enter your administrator username or email and password.' })
+    }
+
+    const normalizedLogin = login.toLowerCase().trim()
+    let user = await prisma.user.findFirst({
+      where: {
+        OR: [
+          { email: normalizedLogin },
+          { username: normalizedLogin },
+        ],
+        role: 'ADMIN',
+      },
+    })
+
+    if (!user && config.nodeEnv === 'development' && normalizedLogin === 'admin' && password === 'admin123') {
+      const passwordHash = await bcrypt.hash(password, 10)
+      user = await prisma.user.upsert({
+        where: { username: 'admin' },
+        update: {},
+        create: {
+          email: 'admin@collegeconnect.local',
+          username: 'admin',
+          fullName: 'System Administrator',
+          passwordHash,
+          role: 'ADMIN',
+          department: 'Administration',
+          collegeName: 'Visvesvaraya Technological University',
+          allowStudentDMs: false,
+          status: 'ONLINE',
+        },
+      })
+    }
+
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid administrator credentials.' })
+    }
+
+    const isMatch = await bcrypt.compare(password, user.passwordHash)
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Invalid administrator credentials.' })
+    }
+
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { status: 'ONLINE', lastSeenAt: new Date() },
+    })
+
+    const token = generateToken(user.id)
+    const sanitizedUser = {
+      id: user.id,
+      email: user.email,
+      username: user.username,
+      fullName: user.fullName,
+      collegeName: user.collegeName,
+      role: user.role,
+      department: user.department,
+      semester: user.semester,
+      section: user.section,
+      yearOfStudy: user.yearOfStudy,
+      rollNumber: user.rollNumber,
+      bio: user.bio,
+      avatarUrl: user.avatarUrl,
+      allowStudentDMs: user.allowStudentDMs,
+      status: 'ONLINE',
+      officeHours: user.officeHours,
+    }
+
+    return res.json({ token, user: sanitizedUser })
+  } catch (error) {
+    next(error)
+  }
+})
+
 // Current user profile
 router.get('/me', authenticate, async (req, res) => {
   res.json({ user: req.user })

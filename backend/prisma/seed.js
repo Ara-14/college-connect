@@ -35,6 +35,27 @@ async function main() {
     },
   })
 
+  await prisma.user.upsert({
+    where: { username: 'admin' },
+    update: {
+      passwordHash,
+      role: 'ADMIN',
+      status: 'ONLINE',
+    },
+    create: {
+      email: 'admin@collegeconnect.local',
+      username: 'admin',
+      fullName: 'System Administrator',
+      passwordHash,
+      role: 'ADMIN',
+      department: 'Administration',
+      collegeId: college.id,
+      collegeName: college.name,
+      allowStudentDMs: false,
+      status: 'ONLINE',
+    },
+  })
+
   // 2. Create Faculty Users
   const profRamesh = await prisma.user.create({
     data: {

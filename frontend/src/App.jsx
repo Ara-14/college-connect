@@ -45,6 +45,7 @@ import {
   ClipboardCheck,
   Circle,
   Trash2,
+  ShieldCheck,
 } from 'lucide-react'
 
 import './App.css'
@@ -52,6 +53,7 @@ import CommunicationDashboard from './components/communication/CommunicationDash
 import CommunityChannels from './components/CommunityChannels'
 import ThemeToggle from './components/ThemeToggle'
 import AcademicHub from './components/AcademicHub'
+import AdminDashboard from './components/AdminDashboard'
 import './components/communication/communication.css'
 import { api, getDefaultAvatar, getFullMediaUrl } from './services/api'
 import { connectSocket, disconnectSocket } from './services/socket'
@@ -88,6 +90,7 @@ function App() {
   })
 
   const [isRegistering, setIsRegistering] = useState(false)
+  const [isAdminLogin, setIsAdminLogin] = useState(false)
   const [userRole, setUserRole] = useState(() => {
     const saved = localStorage.getItem('cc_auth_user')
     try {
@@ -523,6 +526,7 @@ function App() {
     { id: 'communities', label: 'Communities', icon: Users },
     { id: 'profile', label: 'Profile', icon: User },
     { id: 'settings', label: 'Settings', icon: Settings },
+    ...(authUser?.role === 'ADMIN' ? [{ id: 'admin', label: 'Admin Panel', icon: ShieldCheck }] : []),
   ]
 
   const navigate = (page) => {
@@ -570,13 +574,15 @@ function App() {
         setIsLoggedIn(true)
         setActivePage('messages')
       } else {
-        const res = await api.login(email.trim(), password)
+        const res = isAdminLogin
+          ? await api.adminLogin(email.trim(), password)
+          : await api.login(email.trim(), password)
         localStorage.setItem('cc_auth_token', res.token)
         localStorage.setItem('cc_auth_user', JSON.stringify(res.user))
         setAuthUser(res.user)
         setUserRole(res.user.role)
         setIsLoggedIn(true)
-        setActivePage('messages')
+        setActivePage(res.user.role === 'ADMIN' ? 'admin' : 'messages')
       }
     } catch (err) {
       setAuthError(err.message || 'Authentication failed. Please check credentials.')
@@ -610,6 +616,8 @@ function App() {
     localStorage.removeItem('cc_auth_user')
     disconnectSocket()
     setAuthUser(null)
+    setUserRole('STUDENT')
+    setIsAdminLogin(false)
     setIsLoggedIn(false)
     setShowQuickSwitchMenu(false)
     setMobileMenuOpen(false)
@@ -1041,7 +1049,7 @@ function App() {
           <p className="subtitle">Connect. Share. Learn. Belong.</p>
 
           {/* Role Selector: Student vs Faculty */}
-          <div className="role-switch-container">
+          {!isAdminLogin && <div className="role-switch-container">
             <button
               type="button"
               className={`role-tab ${userRole === 'STUDENT' ? 'active' : ''}`}
@@ -1058,13 +1066,35 @@ function App() {
               <GraduationCap size={16} aria-hidden="true" />
               <span>Faculty / Teacher</span>
             </button>
-          </div>
+          </div>}
+
+          {!isRegistering && (
+            <button
+              type="button"
+              className="admin-login-switch"
+              onClick={() => {
+                setIsAdminLogin((current) => !current)
+                setUserRole(isAdminLogin ? 'STUDENT' : 'ADMIN')
+                setAuthError('')
+                setPassword('')
+              }}
+            >
+              {isAdminLogin ? <BookOpen size={16} /> : <ShieldCheck size={16} />}
+              <span>{isAdminLogin ? 'Back to student / faculty login' : 'Administrator login'}</span>
+            </button>
+          )}
 
           <h2>
-            {isRegistering
+            {isAdminLogin
+              ? 'Administrator Sign In'
+              : isRegistering
               ? `Create ${userRole === 'FACULTY' ? 'Faculty' : 'Student'} Account`
               : `Welcome Back, ${userRole === 'FACULTY' ? 'Professor!' : 'Pal!'}`}
           </h2>
+
+          {isAdminLogin && import.meta.env.DEV && (
+            <p className="admin-dev-hint">Development demo: admin / admin123</p>
+          )}
 
           {authError && <div className="cc-error-box cc-mb-2">{authError}</div>}
 
@@ -1095,8 +1125,12 @@ function App() {
             )}
 
             <input
-              type="email"
-              placeholder={userRole === 'FACULTY' ? 'Faculty Email (e.g. ramesh@vtu.edu)' : 'College Student Email (e.g. aarav@vtu.edu)'}
+              type={isAdminLogin ? 'text' : 'email'}
+              placeholder={isAdminLogin
+                ? 'Administrator username or email'
+                : userRole === 'FACULTY'
+                  ? 'Faculty Email (e.g. ramesh@vtu.edu)'
+                  : 'College Student Email (e.g. aarav@vtu.edu)'}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -1105,7 +1139,7 @@ function App() {
             <div className="login-password-field">
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Password (Default: college123)"
+                placeholder={isAdminLogin ? 'Administrator password' : 'Password (Default: college123)'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -1166,11 +1200,13 @@ function App() {
                 ? 'Connecting...'
                 : isRegistering
                 ? 'Create Account'
-                : `Log In as ${userRole === 'FACULTY' ? 'Faculty' : 'Student'}`}
+                : isAdminLogin
+                  ? 'Log In as Administrator'
+                  : `Log In as ${userRole === 'FACULTY' ? 'Faculty' : 'Student'}`}
             </button>
           </form>
 
-          <details className="demo-accounts-box">
+          {!isAdminLogin && <details className="demo-accounts-box">
             <summary className="demo-accounts-summary">
               <Sparkles size={15} aria-hidden="true" />
               <span>Quick demo access</span>
@@ -1190,14 +1226,16 @@ function App() {
                 </button>
               ))}
             </div>
-          </details>
+          </details>}
 
           <p className="signup-text">
-            {isRegistering
+            {isAdminLogin
+              ? 'Administrator access is limited to authorized accounts.'
+              : isRegistering
               ? 'Already have an account? '
               : "Don't have an account? "}
 
-            <a
+            {!isAdminLogin && <a
               href="#switch"
               onClick={(e) => {
                 e.preventDefault()
@@ -1208,7 +1246,7 @@ function App() {
               }}
             >
               {isRegistering ? 'Log In' : 'Register'}
-            </a>
+            </a>}
           </p>
         </div>
 
@@ -1516,6 +1554,9 @@ function App() {
           <main className="content-column">
 
             {activePage === 'academic' && <AcademicHub currentUser={authUser} />}
+            {activePage === 'admin' && authUser?.role === 'ADMIN' && (
+              <AdminDashboard currentUser={authUser} />
+            )}
 
             {/* ======================================================== */}
             {/* HOME VIEW: EXACT RECREATION OF USER'S INSPIRATION DESIGN */}

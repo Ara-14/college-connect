@@ -57,6 +57,15 @@ export const api = {
     return handleResponse(res)
   },
 
+  async adminLogin(login, password) {
+    const res = await fetch(`${API_BASE_URL}/auth/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ login, password }),
+    })
+    return handleResponse(res)
+  },
+
   async register(data) {
     const res = await fetch(`${API_BASE_URL}/auth/register`, {
       method: 'POST',
